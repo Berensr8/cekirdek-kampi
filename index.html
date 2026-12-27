@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="İşletim Sistemleri vizesi için ilk 51 sayfa: konu anlatımı, hafıza kancaları, deneyler, kartlar ve deneme sınavı.">
+<meta name="description" content="İşletim Sistemleri dersi, sayfa 1–112: konu anlatımı, hafıza kancaları, deneyler, kartlar ve deneme sınavı.">
 <title>Çekirdek Kampı</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -79,6 +79,10 @@ main{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-lef
 .desk-title p{max-width:58ch;font-size:1.05rem}
 .icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 @media (max-width:560px){.icons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kisim{display:flex;flex-direction:column;gap:10px}
+.kisim h2{color:var(--on-desk);font-family:var(--f-pixel);font-size:1.35rem;border-bottom:2px dotted var(--on-desk);padding-bottom:6px}
+.kisim h2 span{font-family:var(--f-term);font-weight:400;font-size:1.15rem;margin-left:6px}
+@media (min-width:561px){.kisim .icons:has(.dicon:nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr))}}
 .dicon{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 6px;text-decoration:none;color:var(--on-desk);border:2px solid transparent;border-radius:4px;text-align:center;min-height:44px}
 .dicon:hover,.dicon:focus-visible{border-color:var(--on-desk);border-style:dotted}
 .dicon svg{width:64px;height:56px}
@@ -390,7 +394,7 @@ table.syn td.shown{background:var(--note);color:var(--on-note)}
 
 <script>
 /* =====================================================================
-   İÇERİK — isletim_sistemleri.pdf, sayfa 1–51
+   İÇERİK — isletim_sistemleri.pdf, sayfa 1–112 (1–4: s. 1–51, 5–10: s. 52–112)
    ===================================================================== */
 const HOOK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3v9a5 5 0 0 1-10 0v-2"/><path d="M3 12l2-2 2 2"/></svg>';
 
@@ -797,6 +801,515 @@ const BOLUMLER = [
       <li><b>CLI (metin tabanlı):</b> klavye komutları ve otomatik betikler (<b>Batch, Shell</b>). <b>GUI:</b> fare, pencere ve menülerle sezgisel kullanım.</li>
     </ul>`,
     k:'<span class="mn">Shell = kabuk.</span><br>Çekirdeği (kernel) saran kabuk: sen kabukla konuşursun, kabuk çekirdekle.' }
+  ]},
+
+{ id:'b5', no:5, ad:'Penguen', alt:'Açık kaynak felsefesi, GNU/Linux ve dağıtımlar', sayfa:'52–60',
+  ozet:'4 ilke, GNU ve Linus, GPL, kernel–shell–boot loader–swap, KDE/GNOME, root, dağıtımlar ve Windows farkı.',
+  konular:[
+  { id:'ilke', s:'52–53', t:'Açık kaynağın 4 temel ilkesi',
+    h:`<ul>
+      <li><b>1. Şeffaflık ve kod denetimi:</b> GPL lisansı gereği kaynak kodu herkese açıktır; yazılımın içinde ne olduğunu tam bilirsin.</li>
+      <li><b>2. Hızlı hata giderme:</b> dünya çapındaki topluluk açıkları ve hataları çok kısa sürede bulup çözer.</li>
+      <li><b>3. Değiştirme ve eklenti özgürlüğü:</b> beğenmediğin yeri değiştirir, kendine uyarlar, ek modül yazarsın.</li>
+      <li><b>4. Geliştirici ve şirket esnekliği:</b> Linux <b>üzerinde</b> yazılım geliştiren kurum, ürününü açık kaynak yapmak <b>zorunda değildir</b>.</li>
+    </ul>`,
+    k:`<span class="mn">Sahne: komşunun börek tarifi.</span><br>Tarifi görürsün (şeffaflık) → tuzu fazla diyen hemen söyler (hata giderme) → içine peynir eklersin (değiştirme) → börekçi açıp satarsın (şirket esnekliği).` },
+
+  { id:'dogus', s:'54', t:'Linux nasıl doğdu? GNU + Linux',
+    h:`<ul>
+      <li><b>1983, GNU Projesi:</b> <b>Richard Stallman</b> serbest yazılım modelini başlattı. Derleyici ve sistem araçları vardı, <b>çekirdek eksikti</b>.</li>
+      <li><b>Ağustos 1991, ilk çekirdek:</b> Finlandiyalı üniversite öğrencisi <b>Linus Torvalds</b>, eğitim amaçlı <b>Minix</b>'ten esinlenerek ilk çalışan çekirdeği yazdı.</li>
+      <li><b>5 Ekim 1991, Linux 0.01:</b> ilk resmî sürüm duyuruldu, IBM-PC'den birçok platforma yayıldı.</li>
+      <li><b>GNU/Linux adı:</b> çekirdek Linux'tan, sistem araçları ve kütüphaneler GNU'dan gelir.</li>
+    </ul>`,
+    k:`<span class="mn">Stallman arabayı yaptı, motoru yoktu. Linus motoru getirdi.</span><br>83 araba (GNU) · 91 motor (çekirdek). Araba + motor = GNU/Linux.`,
+    w:'linTarih' },
+
+  { id:'gpl', s:'54', t:'GPL lisansının 4 kuralı',
+    h:`<ul>
+      <li><b>Sınırsız kullanım:</b> ticari, kişisel veya akademik her amaçla çalıştırılabilir.</li>
+      <li><b>İnceleme ve değiştirme:</b> kaynak kodu kapalı tutulamaz; herkes inceleyip uyarlayabilir.</li>
+      <li><b>Kopyalama ve dağıtım:</b> yapay bir engel olmadan kopyalanır ve paylaşılır.</li>
+      <li><b>Türetilmiş kod şartı:</b> GPL kodundan üretilen yeni sürüm, kaynak kodu <b>gizlenerek dağıtılamaz</b>.</li>
+    </ul>
+    <div class="tip"><small>TUZAK</small>Linux <b>üzerinde çalışan</b> kendi programın kapalı olabilir (ilke 4). Ama GPL <b>kodunun içinden</b> türettiğin sürüm kapalı olamaz (GPL kuralı 4).</div>`,
+    k:`<span class="mn">Kullan, incele, dağıt; türettiysen gizleme.</span><br>İlk üçü sana verilen hak, dördüncüsü senin borcun.` },
+
+  { id:'parca', s:'55', t:'Kernel, shell, boot loader ve swap',
+    h:`<ul>
+      <li><b>Kernel (çekirdek):</b> donanım ile yazılım arasındaki merkezî köprü. CPU zamanlama, bellek denetimi, yan birim yönetimi. Açılışta belleğe yüklenir, <b>kapanana dek bellekte kalır</b>.</li>
+      <li><b>Shell (kabuk):</b> kullanıcı ile çekirdek arasındaki <b>komut yorumlayıcı</b>. Komutu alır, çekirdeğe iletir, sonucu gösterir.</li>
+      <li><b>LILO / GRUB (boot loader):</b> diskin başına yerleşir, Linux'u açar. Windows ve Linux'un aynı bilgisayarda dönüşümlü açılmasını (<b>dual-boot</b>) düzenler.</li>
+      <li><b>Swap ve root bölümü:</b> RAM yetmeyince diskin bir bölümü sanal bellek (swap) olur. Kök dizin <b>Ext2/Ext4 veya Reiser</b> ile formatlanır.</li>
+    </ul>`,
+    k:`<span class="mn">Makinist, gişe, makasçı, yedek peron.</span><br>Tren garı: treni süren makinist (kernel), yolcunun derdini anlattığı gişe (shell), hangi hattan kalkılacağını seçen makasçı (GRUB), kalabalıkta açılan yedek peron (swap).` },
+
+  { id:'grafik', s:'56', t:'X Window, KDE ve GNOME',
+    h:`<ul>
+      <li><b>X Window (X11):</b> grafik arayüzün <b>temelidir</b>; 20'den fazla pencere yöneticisini destekler.</li>
+      <li><b>KDE (K Desktop Environment):</b> 1994'te geliştirilmeye başlandı, gelişmiş <b>sürükle-bırak</b> teknolojisi. Ofis paketi: <b>KOffice</b> (KWord, KSpread, KPresenter).</li>
+      <li><b>GNOME:</b> kolay yapılandırılan menüler, güçlü grafik motoru; <b>modern, sade ve esnek</b>.</li>
+    </ul>`,
+    k:`<span class="mn">X = tuval, KDE ve GNOME = iki ressam.</span><br>Tuval olmadan resim olmaz. K ile başlayan her şey KDE'nindir: KWord, KSpread, KWrite, Kate.` },
+
+  { id:'root', s:'56', t:'Root: tek ve en yetkili yönetici',
+    h:`<ul>
+      <li><b>Root</b>, tüm dosya ve süreçlere <b>sınırsız erişimi</b> olan tek yöneticidir.</li>
+      <li>Görevleri: servis ve <b>ağ yönetimi</b>, <b>kullanıcı açma/kapama</b> ve izin grupları, <b>yedekleme</b> ve felaket kurtarma.</li>
+      <li>Sıradan kullanıcılar kısıtlıdır, bu yüzden <b>sisteme zarar veremez</b>.</li>
+    </ul>`,
+    k:`<span class="mn">Root = kök. Ağacın kökü her dala ulaşır.</span><br>Dal (sıradan kullanıcı) kırılırsa ağaç yaşar; kök zarar görürse ağaç gider.` },
+
+  { id:'dagitim', s:'57', t:'Popüler Linux dağıtımları',
+    h:`<ul>
+      <li><b>Red Hat / Fedora:</b> kurumsal, kararlı sunucu; <b>RPM</b> paket standardı.</li>
+      <li><b>CentOS 7:</b> Red Hat Enterprise kaynaklı, <b>10 yıla varan destek</b>.</li>
+      <li><b>Debian / Ubuntu:</b> geniş paket deposu, hem son kullanıcı hem sunucu.</li>
+      <li><b>Linux Mint:</b> <b>Windows'tan geçişi</b> kolaylaştırır (Cinnamon/MATE).</li>
+      <li><b>openSUSE:</b> <b>YaST</b> yönetim aracı.</li>
+      <li><b>Pardus:</b> TÜBİTAK, ulusal proje, Türkçe destek, kamu uyumu.</li>
+      <li><b>Slackware / Arch:</b> en eski bağımsız dağıtım / tam kontrol sağlayan modüler dağıtım.</li>
+      <li><b>Tails:</b> bütün trafiği <b>Tor</b> üzerinden geçirir, iz bırakmaz.</li>
+    </ul>`,
+    k:`<span class="mn">Her dağıtımın tek kelimelik lakabı var.</span><br>Red Hat = RPM · CentOS = 10 yıl · Ubuntu = depo · Mint = Windows'tan geçen · openSUSE = YaST · Pardus = TÜBİTAK · Slackware = dede · Arch = kendin kur · Tails = Tor.`,
+    w:'dagitim' },
+
+  { id:'winlin', s:'58', t:'Windows ve Linux: 5 boyutta fark',
+    h:`<ul>
+      <li><b>Yetki:</b> Windows'ta kullanıcı varsayılan olarak <b>yerel yönetici</b>; Linux'ta kısıtlı, sistem değişikliği yalnızca <b>root</b>.</li>
+      <li><b>Güvenlik:</b> Windows kapalı kod, zararlılara daha açık; Linux şeffaf kod, sıkı izin, <b>SELinux</b>.</li>
+      <li><b>Sürücü:</b> Windows'ta üreticinin resmî sürücüsü, tak-çalıştır; Linux'ta çoğu <b>çekirdekle yerleşik</b>.</li>
+      <li><b>Ofis:</b> MS Office ve Adobe / LibreOffice, KOffice, GIMP.</li>
+      <li><b>Ağ:</b> <b>Active Directory</b> / TCP/IP, Samba, NFS, Apache ile web sunucularının omurgası.</li>
+    </ul>`,
+    k:`<span class="mn">Windows = eşyalı kiralık ev, Linux = kendi yaptırdığın ev.</span><br>Eşyalı evde her şey hazır ama duvarı göremezsin. Kendi evinde planı bilirsin, anahtar da yalnız sendedir (root).`,
+    w:'winlin' },
+
+  { id:'linag', s:'59–60', t:'Linux\'un gücü, ağ rolleri ve Android',
+    h:`<ul>
+      <li><b>Avantajlar:</b> lisans ücreti yok (BT giderini <b>%50'ye varan</b> azaltır), çoklu görev, her işlemci ailesinde çalışma (x86, ARM, RISC), <b>yüksek uptime</b>.</li>
+      <li><b>TCP/IP yerleşik</b> gelir. <b>Samba</b> ile Windows, <b>AppleTalk</b> ile macOS dosya/yazıcı paylaşımı.</li>
+      <li><b>Sunucular:</b> Apache ve Nginx (web), BIND (DNS), Sendmail/Postfix (e-posta), MySQL/PostgreSQL (veritabanı). Hata ayıklayıcı: <b>gdb</b>.</li>
+      <li><b>Android:</b> 2003'te <b>Andy Rubin</b> ve ekibi kurdu, <b>2005'te Google</b> satın aldı; Linux çekirdeğini telefona taşıdı.</li>
+      <li>Açık kaynak, <b>satıcı bağımlılığından (vendor lock-in)</b> kurtarır.</li>
+    </ul>`,
+    k:`<span class="mn">Samba yapıp Windows'la dans et.</span><br>Samba = Windows'la paylaşım, AppleTalk = Apple'la konuşma. Android: 2003 kuruldu, 2005 Google.` }
+  ]},
+
+{ id:'b6', no:6, ad:'Alet çantası', alt:'Açık kaynak araçlar ve paket yönetimi', sayfa:'61–71',
+  ozet:'vi, nano, Kate; LibreOffice; GIMP, Blender; Audacity; APT komutları; 7-Zip, ClamAV; FileZilla, Pidgin.',
+  konular:[
+  { id:'editor', s:'61–62', t:'Metin düzenleyiciler: CLI ve GUI',
+    h:`<div class="cmp">
+      <div><h4>Komut satırı (CLI)</h4><p><b>ed</b> (tarihsel satır editörü), <b>vi</b> (gelişmiş ekran editörü), <b>nano</b> (pico türevi). Hafif ve hızlı; <b>SSH</b> bağlantısında ve acil kurtarmada vazgeçilmez. /etc dosyaları, Bash betikleri, loglar.</p></div>
+      <div><h4>Grafik ortam (GUI)</h4><p><b>Kate</b> (KDE Advanced Text Editor) ve <b>KWrite</b> (hafif KDE editörü). Otomatik renklendirme, girintileme, sekme, sürükle-bırak, büyük dosya desteği.</p></div>
+    </div>`,
+    k:`<span class="mn">CLI editörü = cep çakısı, GUI editörü = tam takım mutfak.</span><br>Çakı her yerde yanında (SSH'ta bile). Mutfak rahat ama eve (masaüstüne) ihtiyacı var.` },
+
+  { id:'vinano', s:'63', t:'vi ve nano: terminalde yazmak',
+    h:`<ul>
+      <li><b>vi:</b> ed'in gelişmiş hâli, gelişmiş komut modları. <span class="mono">vi deneme.txt</span> dosya varsa açar, <b>yoksa bellekte yeni üretir</b>.</li>
+      <li><b>nano:</b> Pico'nun açık kaynaklı benzetimi. Kısayolları <b>ekranın altında</b> listeler, yeni başlayan için pratik.</li>
+      <li><b>^X</b> (Ctrl+X) çıkış · <b>^O</b> (Ctrl+O) kaydet (WriteOut). <b>^</b> işareti <b>Ctrl</b> demektir.</li>
+      <li>Yol yazmazsan işlem <b>ev dizininde (~)</b> yapılır. Terminale erişim: <b>Alt+F2 → konsole</b>.</li>
+    </ul>`,
+    k:`<span class="mn">^O = Oraya yaz, ^X = Çarpıya bas, çık.</span><br>nano kopya kâğıdını ekranın altında tutar; vi her şeyi senin bilmeni bekler.` },
+
+  { id:'kate', s:'64', t:'KWrite ve Kate',
+    h:`<ul>
+      <li><b>KWrite:</b> C/C++, Java, Python, Perl, Bash, HTML, Ada için renklendirme. Menü: Programlar → Yardımcı Programlar → Düzenleyiciler → KWrite. Terminalden <span class="mono">kwrite deneme.txt</span> veya bir internet adresiyle açılır.</li>
+      <li><b>Kate:</b> <b>K</b>DE <b>A</b>dvanced <b>T</b>ext <b>E</b>ditor. Çok sayıda ve megabaytlarca büyük dosyayı aynı anda performans kaybı olmadan açar.</li>
+      <li>Kate, Pardus'la gelen 53 MB'lık <b>kdebase</b> paketinin parçasıdır; <b>ek kurulum gerektirmez</b>.</li>
+    </ul>`,
+    k:`<span class="mn">KWrite = not defteri, Kate = koca dosya dolabı.</span><br>Kate'in “A”sı Advanced: gelişmiş olan, büyük dosya açan odur.` },
+
+  { id:'ofis', s:'65', t:'LibreOffice / OpenOffice: 6 parça',
+    h:`<ul>
+      <li><b>Writer:</b> kelime işlemci (Word) · <b>Calc:</b> hesap tablosu (Excel) · <b>Impress:</b> sunum (PowerPoint)</li>
+      <li><b>Draw:</b> çizim, akış şeması, teknik plan · <b>Base:</b> ilişkisel veritabanı (<b>Access</b>) · <b>Math:</b> formül düzenleyici</li>
+    </ul>
+    <div class="tip"><small>TUZAK</small><b>Calc</b> hesap tablosudur, <b>Math</b> denklem yazma aracıdır. Formülle toplama yapmak Calc, karmaşık denklemi belgeye koymak Math.</div>`,
+    k:`<span class="mn">İsimler işini söylüyor.</span><br>Write = yaz, Calculate = hesapla, Impress = etkile (sunum), Draw = çiz, Base = veri tabanı, Math = denklem.`,
+    w:'ofis' },
+
+  { id:'tasarim', s:'66', t:'GIMP, Inkscape, Blender, Scribus',
+    h:`<ul>
+      <li><b>GIMP:</b> <b>piksel</b> tabanlı resim işleme → <b>Photoshop</b></li>
+      <li><b>Inkscape:</b> <b>vektörel</b> çizim, SVG → Illustrator, Corel Draw, Freehand</li>
+      <li><b>Blender:</b> <b>3B</b> modelleme, animasyon, VFX → 3ds Max, Maya</li>
+      <li><b>Scribus:</b> <b>sayfa düzeni</b>, matbaa baskısı, interaktif PDF → InDesign, QuarkXPress</li>
+    </ul>`,
+    k:`<span class="mn">Fotoğrafçı, tabelacı, heykeltıraş, gazeteci.</span><br>GIMP fotoğraf rötuşlar, Inkscape büyüse de bozulmayan tabela çizer, Blender heykel yapar, Scribus gazete dizer.`,
+    w:'tasarim' },
+
+  { id:'medya', s:'67', t:'Audacity, Hugin, CamStudio',
+    h:`<ul>
+      <li><b>Audacity (ses):</b> canlı kayıt, kaset/plak sayısallaştırma, kesme, birleştirme, gürültü temizleme. <b>WAV, MP3, Ogg Vorbis</b>.</li>
+      <li><b>Hugin (panorama):</b> fotoğrafların <b>ortak noktalarını otomatik bulup</b> yan yana birleştirir, mercek bozulmasını düzeltir.</li>
+      <li><b>CamStudio (ekran videosu):</b> görüntü ve sistem sesini eş zamanlı yakalar; <b>AVI</b>, dönüştürücüsüyle <b>SWF</b>.</li>
+    </ul>`,
+    k:`<span class="mn">Kulak, göz, ekran.</span><br><b>Aud</b>acity = audio (ses), Hugin = geniş geniş bakan göz, <b>Cam</b>Studio = ekrana çevrilmiş kamera.` },
+
+  { id:'apt', s:'68', t:'Paket yönetimi: Yazılım Merkezi ve APT',
+    h:`<ul>
+      <li><b>Yazılım Merkezi:</b> grafiksel mağaza; doğrulanmış <b>resmî depodan</b> tek tıkla kurulum. Sunucuda grafik arayüz yoktur, işler <b>terminalden</b> yapılır.</li>
+      <li><b>APT = Advanced Package Tool.</b></li>
+    </ul>
+    <div class="tblwrap"><table class="syn"><thead><tr><th>Komut</th><th>Ne yapar?</th></tr></thead><tbody>
+      <tr><th scope="row">apt-get update</th><td>Depodaki paket ve sürüm <b>listesini</b> yeniler</td></tr>
+      <tr><th scope="row">apt-get install</th><td>Yeni paket kurar</td></tr>
+      <tr><th scope="row">apt-get remove</th><td>Uygulamayı kaldırır, <b>ayar dosyaları kalır</b></td></tr>
+      <tr><th scope="row">apt-get purge</th><td>Uygulamayı <b>ayarlarıyla birlikte</b> siler</td></tr>
+    </tbody></table></div>`,
+    k:`<span class="mn">Sahne: market alışverişi.</span><br>Kataloğu yenile (update) → ürünü al (install) → bitince çöpe at ama lekesi kalsın (remove) → lekeyi de sil (purge).`,
+    w:'apt' },
+
+  { id:'yardimci', s:'69', t:'7-Zip, ClamWin, PDFCreator, InfraRecorder',
+    h:`<ul>
+      <li><b>7-Zip:</b> arşivleme. 7z, ZIP, GZIP, BZIP2, TAR. Kendi <b>7z</b> biçimi zip'ten çok daha yüksek sıkıştırır.</li>
+      <li><b>ClamWin:</b> Linux'taki <b>ClamAV</b>'ın <b>Windows</b> sürümü. Virüs/spyware tanıma, zamanlanmış tarama, e-posta eki taraması.</li>
+      <li><b>PDFCreator / Bullzip:</b> <b>sanal yazıcı</b>. Yazdırabilen her programdan PDF çıkarır.</li>
+      <li><b>InfraRecorder:</b> <b>CD/DVD yazma</b>; veri, ses, karma ve çift katmanlı (dual layer) disk.</li>
+    </ul>`,
+    k:`<span class="mn">Sıkıştır, koru, PDF yap, diske yaz.</span><br>Clam<b>Win</b> = Clam'ın <b>Win</b>dows'lusu. Infra<b>Recorder</b> = disk <b>kaydedici</b>.` },
+
+  { id:'iletisim', s:'70–71', t:'FileZilla, Thunderbird, Pidgin',
+    h:`<ul>
+      <li><b>FileZilla:</b> <b>FTP, SFTP, FTPS</b> istemcisi. Ağ kesilirse <b>kaldığı yerden devam</b> eder; site yöneticisi, yükleme kuyruğu.</li>
+      <li><b>Thunderbird:</b> <b>Mozilla</b>'nın (Firefox) e-posta istemcisi. Eklenti sistemi, spam filtresi, çoklu hesap.</li>
+      <li><b>Pidgin:</b> <b>çoklu protokol</b> anında mesajlaşma: XMPP, IRC, MSN, Yahoo, ICQ aynı anda.</li>
+      <li><b>Bölümün özeti:</b> geniş yelpaze, merkezî depo sayesinde güvenlik, lisans bağımsızlığı.</li>
+    </ul>`,
+    k:`<span class="mn">Kamyon, postacı, santral.</span><br>File = dosya taşıyan kamyon, Thunderbird = mektup getiren kuş, Pidgin = bütün hatları tek masada toplayan santral.` }
+  ]},
+
+{ id:'b7', no:7, ad:'Depo', alt:'Diskler ve dosya sistemleri', sayfa:'72–82',
+  ozet:'HDD geometrisi, SSD page/block, FAT16/32, NTFS ve MFT, inode ve EXT, ReFS, büyük karşılaştırma tablosu.',
+  konular:[
+  { id:'dosyayon', s:'72–73', t:'Dosya yönetiminin 3 görevi',
+    h:`<ul>
+      <li><b>1. Mantıksal–fiziksel haritalama:</b> sana düz bir karakter dizisi gibi görünen dosyayı fiziksel sektör ve blok adreslerine eşler.</li>
+      <li><b>2. Bellekler arası veri iletimi:</b> RAM ile ikincil depolama arasında akış, <b>önbellekleme</b> ve sayfalama.</li>
+      <li><b>3. Bütünlük, koruma ve kurtarma:</b> yetkilendirme, <b>ACL</b>, eş zamanlı paylaşım, hata sonrası kurtarma.</li>
+    </ul>`,
+    k:`<span class="mn">Kütüphaneci: rafını bilir, getirir, korur.</span><br>Kitabın hangi rafta olduğunu bilir (haritalama), masana getirir (iletim), kimin alabileceğine karar verir (koruma).` },
+
+  { id:'hdd', s:'74', t:'Mekanik disk (HDD) geometrisi ve hızı',
+    h:`<ul>
+      <li><b>Plaka</b> (manyetik disk) · <b>Kafa</b> (okuma/yazma kolu) · <b>İz</b> (eş merkezli daire) · <b>Sektör</b> (en küçük adreslenebilir alan, <b>512 bayt</b>) · <b>Küme</b> (OS'nin tek seferde ayırdığı sektörler grubu).</li>
+      <li><b>RPM:</b> IDE/SATA 5400–7200, kurumsal SCSI/SAS <b>10.000–15.000</b>.</li>
+      <li><b>Erişim süresi:</b> kafanın izden ize hareketi (<b>seek time</b>) + bekleme, <b>milisaniye</b> düzeyinde.</li>
+      <li><b>Darbe:</b> çalışırken <b>55g</b>, kapalıyken <b>350g</b>. Hareketli parça olduğu için hassastır.</li>
+    </ul>`,
+    k:`<span class="mn">Sahne: pikap (plak çalar).</span><br>Plak döner (plaka), iğne gezer (kafa), oluklar vardır (iz), oluğun bir parçası çalar (sektör), şarkı birkaç parçadır (küme).` },
+
+  { id:'ssd', s:'75', t:'SSD: page, block, plane',
+    h:`<ul>
+      <li><b>Page (4 KB):</b> <b>okunan ve yazılan</b> en küçük birim. Yalnızca <b>önceden silinmiş boş</b> sayfaya yazılır.</li>
+      <li><b>Block (512 KB):</b> <b>128 page</b>. <b>Silinebilen</b> en küçük birim; kısmi silme yapılamaz.</li>
+      <li><b>Plane (512 MB):</b> <b>1024 block</b>. Birden fazla die ve çip birleşip SSD'yi oluşturur.</li>
+      <li><b>SLC:</b> en hızlı ve uzun ömürlü. <b>MLC:</b> hücre başına daha çok veri, daha yüksek kapasite.</li>
+    </ul>
+    <div class="tip"><small>SLAYT NOTU</small>Slayt “SLC hücre başına 1 <b>bayt</b>, MLC 2 <b>bayt</b>” yazıyor. Doğru birim <b>bit</b>'tir. Sınavda önemli olan fark aynı: SLC 1, MLC 2.</div>`,
+    k:`<span class="mn">Sayfa yaz, defteri sil.</span><br>4 KB × 128 = 512 KB. 512 KB × 1024 = 512 MB. İki adımda da sonuç 512.`,
+    w:'ssd' },
+
+  { id:'hddssd', s:'76', t:'HDD ve SSD: aynı işi nasıl yaparlar?',
+    h:`<ul>
+      <li><b>Yazma:</b> HDD boş <b>sektöre</b>, SSD boş <b>page</b>'e yazar.</li>
+      <li><b>Silme:</b> ikisinde de yalnızca <b>dizin kaydı</b> silinir; veri fiziksel olarak hemen gitmez.</li>
+      <li><b>Üstüne yazma:</b> HDD doğrudan yazar. <b>SSD yazamaz</b>: önce blok silinir, sonra yazılır.</li>
+      <li><b>Dayanıklılık ve hız:</b> HDD 55g, milisaniye (ms). SSD <b>1500g</b>, mikrosaniye (µs).</li>
+    </ul>`,
+    k:`<span class="mn">HDD = kara tahta, SSD = tükenmez kalemli defter.</span><br>Tahtada yazının üstüne yazarsın. Defterde dolu sayfaya yazamazsın, temiz sayfa gerekir.`,
+    w:'hddssd' },
+
+  { id:'fat', s:'77', t:'FAT16 ve FAT32',
+    h:`<div class="cmp">
+      <div><h4>FAT16</h4><p>Kök dizinde en fazla <b>512</b> dosya/klasör. En fazla 65.525 küme. Küme en çok 32 KB olduğu için bölüm <b>2 GB</b> ile sınırlı. Küçük dosya bile 32 KB kaplar: <b>slack space</b> (alan israfı).</p></div>
+      <div><h4>FAT32</h4><p>Kök dizin sınırı <b>yok</b>. 4.177.918 küme, <b>2 TB</b>'a kadar bölüm. Küme <b>4 KB</b>, israf az. Ama <b>tek dosya en fazla 4 GB</b>.</p></div>
+    </div>`,
+    k:`<span class="mn">FAT16: 2 GB bölüm. FAT32: 2 TB bölüm, 4 GB dosya.</span><br>Filmi USB belleğe atarken “dosya çok büyük” hatası aldıysan, suçlu FAT32'nin 4 GB sınırıdır.` },
+
+  { id:'ntfs', s:'78', t:'NTFS: MFT, ACL, EFS',
+    h:`<ul>
+      <li><b>MFT (Master File Table):</b> bütün dosyaların konum, öznitelik ve güvenlik bilgisini tutan <b>merkezî veritabanı</b>.</li>
+      <li><b>ACL:</b> kullanıcı ve grup bazında okuma, yazma, çalıştırma izni.</li>
+      <li><b>EFS (Encrypting File System):</b> yerleşik şifreleme; ayrıca bütünleşik sıkıştırma.</li>
+      <li><b>255 karakterlik Unicode</b> dosya adı. Küme <b>512 bayta</b> kadar iner, parçalanma azalır.</li>
+    </ul>`,
+    k:`<span class="mn">M-A-E: Muhtar, Anahtar listesi, Emanet kasası.</span><br>Muhtarın defterinde herkesin adresi yazar (MFT), kimin hangi kapıyı açacağı bellidir (ACL), değerliler kasada kilitlidir (EFS).` },
+
+  { id:'ext', s:'79', t:'Inode ve EXT ailesi',
+    h:`<ul>
+      <li><b>Inode (Index Node):</b> Linux dosyayı adından çok <b>inode numarasıyla</b> tanır. İçinde: boyut, tür, sahip (UID) ve grup (GID), izinler, zaman damgaları, disk bloklarına <b>işaretçiler</b>. <b>Dosya adı yoktur.</b></li>
+      <li><b>EXT2 (1993):</b> VFS üzerine. 4 TB bölüm, 2 GB dosya.</li>
+      <li><b>EXT3:</b> <b>journaling</b> (günlükleme) eklendi; elektrik kesilince tutarlılığı korur.</li>
+      <li><b>EXT4:</b> <b>extents</b> ile parçalanmayı önler; <b>16 TB</b> dosya, <b>1 EB</b> bölüm. Günümüz standardı.</li>
+    </ul>
+    <div class="tip"><small>SLAYT NOTU</small>Slayt EXT2'yi Linus Torvalds'ın geliştirdiğini yazıyor; kaynaklarda geliştirici Rémy Card'dır. Sınavda slayttaki bilgi esas alınır.</div>`,
+    k:`<span class="mn">2 temel, 3 günlük tutar, 4 genişler.</span><br>EXT<b>3</b> = günlük (journal), EXT<b>4</b> = extents. Inode = TC kimlik numarası: ismin değişse de numaran aynı.` },
+
+  { id:'refs', s:'80', t:'ReFS: kendi kendini onaran sistem',
+    h:`<ul>
+      <li>ReFS = <b>Resilient</b> (dirençli) File System.</li>
+      <li><b>Zero-downtime:</b> yalnızca <b>hasarlı bölüm izole edilir</b>, sistem çalışmaya devam eder.</li>
+      <li><b>Checksum</b> ile metaveri doğrulanır, arka planda bozulmalar <b>otomatik onarılır</b>.</li>
+      <li><b>Storage Spaces</b> ve sanallaştırma (dinamik VHDX) ile uyum.</li>
+      <li><b>256 ZB</b> bölüm, <b>16 EB</b> dosya: kurumsal veri merkezleri için.</li>
+    </ul>`,
+    k:`<span class="mn">Uçakta motoru tamir etmek.</span><br>Bir parça bozulunca uçak inmez; o parça kapatılır, uçuş sürer. Resilient = dirençli.` },
+
+  { id:'fskarsi', s:'81–82', t:'Büyük karşılaştırma: 5 dosya sistemi',
+    h:`<ul>
+      <li><b>Windows açabilir (boot):</b> yalnızca <b>FAT32 ve NTFS</b>. EXT4 Linux'a özgü, ExFAT taşınabilir bellek, ReFS veri sürücüsü.</li>
+      <li><b>İzin yok:</b> <b>FAT32 ve ExFAT</b>. İzin var: NTFS (ACL, EFS), EXT4 (POSIX, ACL), ReFS (gelişmiş ACL).</li>
+      <li><b>Sonuç:</b> donanım evrildi (sektör/iz → page/block), dosya sistemi de evrildi: basit tablo → journaling ve MFT → kendi kendini onaran.</li>
+    </ul>`,
+    k:`<span class="mn">En küçük dosya sınırı FAT32'de (4 GB), en büyük bölüm ReFS'te (256 ZB).</span><br>Adında FAT geçen ikisinde (FAT32, ExFAT) izin yoktur.`,
+    w:'fskarsi' }
+  ]},
+
+{ id:'b8', no:8, ad:'Santral', alt:'Ağ üzerinde verilen servisler', sayfa:'83–92',
+  ozet:'DHCP ve DORA, DNS, hosting türleri, hat hızları, VPN/NAT, veritabanı sunucuları.',
+  konular:[
+  { id:'dhcp', s:'83–84', t:'DHCP: ağ ayarlarını otomatik dağıtmak',
+    h:`<ul>
+      <li><b>DHCP = Dynamic Host Configuration Protocol.</b> IP havuzundan otomatik adres ve ayar verir.</li>
+      <li><b>4 parametre:</b> <b>IP adresi</b> · <b>alt ağ maskesi</b> · <b>varsayılan ağ geçidi</b> (gateway) · <b>DNS sunucu adresi</b>.</li>
+      <li><b>Faydası:</b> IP çakışması biter, elle ayar biter. 20 makine = 80 parametre, 250 makine = <b>1000 parametre</b> (makine × 4).</li>
+      <li><b>Disksiz iş istasyonu</b> da açılışta ilk IP bilgisini DHCP'den alır.</li>
+    </ul>`,
+    k:`<span class="mn">Sahne: otele giriş.</span><br>Oda numaran (IP), senin katın neresi (alt ağ maskesi), dışarı çıkış kapısı (gateway), kimi arayacağını söyleyen rehber (DNS).` },
+
+  { id:'dora', s:'85', t:'DORA: IP kiralamanın 4 adımı',
+    h:`<ul>
+      <li><b>D</b>iscover: istemci “IP veren var mı?” diye yayın yapar, <b>kendi MAC adresini</b> ekler.</li>
+      <li><b>O</b>ffer: sunucu havuzdaki ilk uygun IP'yi önerir.</li>
+      <li><b>R</b>equest: istemci teklifi seçtiğini duyurur.</li>
+      <li><b>A</b>CK: sunucu onaylar, IP artık istemcinindir.</li>
+      <li>Slayta göre <b>dördü de broadcast</b> (yayın) ile yapılır.</li>
+    </ul>`,
+    k:`<span class="mn">Sahne: kiralık ev aramak.</span><br>“Ev arıyorum!” (Discover) → “Benim dairem var” (Offer) → “Tutuyorum” (Request) → “Anahtar burada” (ACK). Tek kısaltma bu: DORA.`,
+    w:'dora' },
+
+  { id:'dns', s:'86', t:'DNS: isimden IP adresine',
+    h:`<ul>
+      <li>Sayıyı ezberlemek yerine isim kullanırsın: IPv4 <b>32 bit</b>, IPv6 <b>128 bit</b>.</li>
+      <li><b>Özyineli (recursive):</b> sunucu senin adına dolaşır, <b>son cevabı getirir</b>. <b>Özyineli olmayan (iterative):</b> bilmiyorsa <b>sıradaki sunucuyu tarif eder</b>.</li>
+      <li><b>Sanal ev sahipliği (virtual hosting):</b> tek IP'ye birçok alan adı.</li>
+      <li><b>ccTLD:</b> .tr, .de, .uk · <b>gTLD:</b> .com, .edu, .org, .gov, .net, .mil. ABD adreslerinde ülke takısı yoktur. Bölgesel: .eu, .asia.</li>
+      <li><b>marine.ulakbim.gov.tr</b>, sağdan sola: ülke → devlet → kurum → makine.</li>
+    </ul>`,
+    k:`<span class="mn">Recursive = “otur, ben sorup getireyim.” Iterative = “ben bilmem, şuna sor.”</span><br>Alan adı adres gibi sağdan okunur: Türkiye, devlet, Ulakbim, marine.` },
+
+  { id:'dnssunucu', s:'87', t:'İsim sunucuları, kayıtlar ve ters DNS',
+    h:`<ul>
+      <li><b>Birincil:</b> kayıtlar <b>elle girilir</b>, kendi zone dosyasında durur. <b>İkincil:</b> birincilden <b>kopyalar</b>, yedektir. <b>Yalnızca depolayan (caching-only):</b> zone dosyası yok, cevapları <b>önbelleğe alır</b>.</li>
+      <li><b>Kayıtlar:</b> <b>A</b> = IPv4 · <b>MX</b> = e-posta · <b>NS</b> = yetkili sunucu · <b>PTR</b> = işaretçi (ters DNS).</li>
+      <li><b>Ters DNS:</b> IP'den isme. Oktetler tersten yazılır: 195.142.78.98 → <span class="mono">98.78.142.195.in-addr.arpa</span></li>
+      <li><b>Bölge transferi:</b> domain haritası çalınmasın diye <b>TCP 53</b> güvenlik duvarında sınırlandırılır.</li>
+    </ul>`,
+    k:`<span class="mn">Yazar, fotokopici, hafızası iyi komşu.</span><br>Birincil defteri yazar, ikincil fotokopisini tutar, caching-only defteri yoktur ama duyduğunu unutmaz. M<b>X</b> = <b>M</b>ektup.` ,
+    w:'kayit' },
+
+  { id:'hosting', s:'88', t:'4 web barındırma türü',
+    h:`<ul>
+      <li><b>Shared (paylaşımlı):</b> yüzlerce site aynı sunucuda; yönetici yetkisi yok, ucuz.</li>
+      <li><b>VDS / VPS (sanal):</b> sunucu sanal parçalara bölünür; <b>root yetkisi</b> ve kaynak garantisi.</li>
+      <li><b>Dedicated (tahsisli):</b> sunucunun <b>tamamı tek müşteriye</b>. “Managed” modelde bakım sağlayıcıda.</li>
+      <li><b>Co-location:</b> sunucu <b>senin</b>; veri merkezi yalnızca elektrik, soğutma ve hat sağlar.</li>
+    </ul>`,
+    k:`<span class="mn">Sahne: nerede kalıyorsun?</span><br>Yurt odası (shared) → apartman dairesi (VPS) → kiralık müstakil ev (dedicated) → kendi karavanınla kamp yeri (co-location).` },
+
+  { id:'hat', s:'89', t:'Sunucu platformu ve hat hızları',
+    h:`<ul>
+      <li><b>Linux sunucu:</b> PHP, MySQL, Perl, Python; kararlı, ucuz. <b>Windows Server:</b> ASP, ASP.NET, MsSQL, Access için <b>zorunlu</b>. <b>Yalnız statik HTML</b> ise fark etmez.</li>
+      <li><b>T1</b> 1,544 Mbps (54 adet 28.8k modem) · <b>T3</b> 43 Mbps (30 T1) · <b>OC3</b> <b>155 Mbps</b> (T3'ün yaklaşık 3,5 katı, uluslararası omurga).</li>
+      <li><b>%50 kuralı:</b> darboğaz olmasın diye hat doluluğu %50'nin altında tutulur.</li>
+    </ul>`,
+    k:`<span class="mn">Patika, cadde, otoban: T1, T3, OC3.</span><br>1,5 → 43 → 155. Adında ASP ya da Ms varsa Windows, P ile başlayan diller (PHP, Perl, Python) Linux.` },
+
+  { id:'vpn', s:'90', t:'Uzaktan erişim: dial-up, VPN, NAT',
+    h:`<ul>
+      <li><b>Çevirmeli (dial-up):</b> modem havuzu ve <b>telefon hattı</b> ile bağlanma.</li>
+      <li><b>VPN:</b> internet üzerinden <b>şifreli tünel</b>; uzaktaki kişi yerel ağdaymış gibi olur.</li>
+      <li><b>NAT:</b> yerel bilgisayarlar (192.168.x.x) <b>tek genel IP</b>'yi paylaşarak internete çıkar, adres gizlenir.</li>
+      <li><b>VPN + NAT:</b> VPN istemcisi yerel IP'leri görür; dışarıdaki yetkisiz bilgisayar göremez.</li>
+    </ul>`,
+    k:`<span class="mn">VPN = gizli tünel, NAT = apartmanın tek posta adresi.</span><br>NAT'ta bütün daireler aynı kapı numarasını kullanır, postacı içerideki daire numaralarını bilmez.` },
+
+  { id:'vtys', s:'91', t:'Veritabanı sunucuları ve VTYS',
+    h:`<ul>
+      <li><b>Veritabanı:</b> birbiriyle <b>ilişkili, düzenli bilgiler topluluğu</b>. En yalın örnek: telefondaki <b>kişi rehberi</b>.</li>
+      <li><b>İstemci/sunucu:</b> uygulama <b>SQL</b> sorgusu gönderir, sunucu sonucu döndürür.</li>
+      <li><b>MySQL, PostgreSQL:</b> açık kaynak · <b>MS SQL Server, Access:</b> Windows ekosistemi · <b>Oracle, IBM DB2:</b> banka, telekom · <b>Informix, Sybase, Interbase:</b> köklü kurumsal, gömülü.</li>
+    </ul>`,
+    k:`<span class="mn">Açık olan SQL'ler: My ve Postgre.</span><br>Paranın döndüğü yerde Oracle ve DB2, Windows'ta Microsoft SQL ve Access.` },
+
+  { id:'butun', s:'92', t:'5 servis birlikte nasıl çalışır?',
+    h:`<ul>
+      <li>Bilgisayar açılır → <b>DHCP</b> adresleri verir → <b>DNS</b> ismi IP'ye çevirir → <b>web sunucusu</b> HTML/ASP/PHP sayfayı gönderir → arka planda <b>veritabanına</b> SQL sorgusu gider → dışarıdaki çalışan <b>VPN/NAT</b> ile aynı servislere erişir.</li>
+    </ul>`,
+    k:`<span class="mn">Sahne: şirkette ilk gün.</span><br>Masa ve kart verilir (DHCP) → kimin nerede oturduğunu sorarsın (DNS) → odasına girip konuşursun (web) → arşivden dosya çıkarılır (veritabanı) → ertesi gün evden çalışırsın (VPN/NAT).` }
+  ]},
+
+{ id:'b9', no:9, ad:'Cep', alt:'Mobil işletim sistemleri', sayfa:'93–102',
+  ozet:'Mobil OS nedir, 4 çağ, Android\'in 5 katmanı, iOS\'un 4 katmanı, platform matrisi ve unutulanlar.',
+  konular:[
+  { id:'mobtanim', s:'93–94', t:'Mobil işletim sistemi neyi farklı yapar?',
+    h:`<ul>
+      <li>Telefon, tablet ve PDA gibi taşınabilir donanım için özelleştirilmiş sistem yazılımıdır.</li>
+      <li><b>Öncelikleri:</b> pil ömrü, kısıtlı RAM, düşük ısı bütçesi (termal), kablosuz ağ dalgalanması.</li>
+      <li><b>Açık:</b> Android, MeeGo (esneklik). <b>Kapalı:</b> iOS, BlackBerry, Windows Phone (sıkı denetim, stabilite).</li>
+    </ul>`,
+    k:`<span class="mn">Masaüstü = ev, mobil = sırt çantasıyla kamp.</span><br>Kampta her gram ve her pil önemlidir. Açık olanlar: <b>A</b>ndroid ve <b>M</b>eeGo.` },
+
+  { id:'mobtarih', s:'95', t:'Mobilin 4 çağı',
+    h:`<ul>
+      <li><b>1. Öncü (1996–2005):</b> Palm OS ve <b>Symbian</b> (Nokia, Ericsson, Samsung).</li>
+      <li><b>2. Kurumsal (2000–2007):</b> <b>BlackBerry</b> (e-posta) ve <b>Windows CE</b>.</li>
+      <li><b>3. Dokunmatik devrim (2007–2010):</b> <b>2007 iPhone</b>; Google ve <b>Open Handset Alliance</b> ile Android.</li>
+      <li><b>4. Konsolidasyon (2010–):</b> Windows Phone, BADA, MeeGo çekildi; pazar <b>Android ve iOS</b>'a kaldı.</li>
+    </ul>`,
+    k:`<span class="mn">Sahne: evdeki eski telefon çekmecesi.</span><br>En altta tuşlu Nokia, üstünde babanın klavyeli BlackBerry'si, sonra ilk dokunmatik telefon, en üstte bugünkü ikili.` },
+
+  { id:'android', s:'96', t:'Android\'in 5 katmanı',
+    h:`<ul>
+      <li><b>5. Uygulamalar:</b> Java/Kotlin, .apk paketi.</li>
+      <li><b>4. Uygulama çatısı (framework):</b> aktivite, pencere, içerik, bildirim yöneticileri; geliştiriciye <b>API</b>.</li>
+      <li><b>3. Android Runtime (ART):</b> <b>Android 5.0</b> ile <b>Dalvik</b>'in yerine geldi; önceden derleme (<b>AOT</b>).</li>
+      <li><b>2. Yerel kütüphaneler (C/C++):</b> SQLite, WebKit, OpenGL ES, Surface Manager, libc.</li>
+      <li><b>1. Linux çekirdeği:</b> güvenlik, bellek, süreç izolasyonu, ağ, sürücüler.</li>
+    </ul>`,
+    k:`<span class="mn">Sahne: tiyatro binası.</span><br>Temel ve elektrik (çekirdek) → dekor deposu (kütüphaneler) → sahne ekibi oyunu canlandırır (ART) → yönetmen (framework) → sahnedeki oyuncular (uygulamalar).`,
+    w:'android' },
+
+  { id:'androidarac', s:'97', t:'Android geliştirme araçları ve yenilikler',
+    h:`<ul>
+      <li><b>SDK ve emülatör</b> (Windows, Mac, Linux) · <b>Derleme:</b> Maven, <b>Gradle</b> · <b>IDE:</b> Eclipse (ADT), <b>Android Studio</b>, hibrit için <b>Apache Cordova</b>.</li>
+      <li><b>Android 6.0 (Marshmallow):</b> <b>çalışma anında izin</b> (kamera, konum, mikrofon) ve parmak izi.</li>
+      <li><b>Android 7.0:</b> <b>Vulkan API</b> (düşük CPU yükü, 3B grafik).</li>
+      <li><b>Çoklu pencere:</b> bölünmüş ekranda iki uygulama aynı anda aktif.</li>
+    </ul>`,
+    k:`<span class="mn">5 ART, 6 parmak izi, 7 Vulkan.</span><br>5.0 motoru değişti, 6.0 kapıya izin ve parmak izi geldi, 7.0 grafik patladı (volkan).` },
+
+  { id:'ios', s:'98', t:'iOS\'un 4 katmanı',
+    h:`<ul>
+      <li><b>4. Cocoa Touch:</b> dokunmatik arayüz, jestler, <b>UIKit</b>.</li>
+      <li><b>3. Media:</b> Core Graphics, Core Animation, OpenGL ES/Metal, ses ve video.</li>
+      <li><b>2. Core Services:</b> dosya yönetimi, SQLite, <b>Core Location</b>, ağ soketleri.</li>
+      <li><b>1. Core OS:</b> Mac OS X (Unix türevi) çekirdek, BSD soketleri, bellek, sürücüler.</li>
+      <li>Kapalı kod, düşük RAM optimizasyonu, uzun güncelleme desteği; <b>iOS 4.0 ile multitasking</b>.</li>
+    </ul>`,
+    k:`<span class="mn">Sahne: denize dalmak.</span><br>Yüzeye dokunursun (Cocoa Touch) → renkli balıklar (Media) → akıntılar her şeyi taşır (Core Services) → deniz tabanı (Core OS).`,
+    w:'ios' },
+
+  { id:'mobmatris', s:'99', t:'Mobil sistemler matrisi',
+    h:`<ul>
+      <li>4 platformu 5 açıdan karşılaştır. Aşağıdaki tabloda önce tahmin et, sonra kutuyu aç.</li>
+      <li><b>Ayırt ediciler:</b> iOS geliştirmek için <b>Xcode ve Mac OS zorunlu</b>. ART/CLR sanal makine; iOS ve Symbian <b>doğrudan yerel kod</b>.</li>
+    </ul>`,
+    k:`<span class="mn">Java–Swift–C#–C++.</span><br>Android Java/Kotlin, Apple Swift, Microsoft C#, Symbian C++. Pazar: Android %70+, iOS %28+, diğer ikisi bitti.`,
+    w:'mobmatris' },
+
+  { id:'mobmiras', s:'100–101', t:'Tarih olan 6 platform',
+    h:`<ul>
+      <li><b>BlackBerry (RIM):</b> Java tabanlı, <b>fiziksel klavye</b>, kurumsal e-posta (BES). Dokunmatiğe uyum sağlayamadı.</li>
+      <li><b>Windows Phone:</b> Windows CE'den geldi; <b>Live Tiles</b>, Office uyumu. <b>Uygulama ekosistemi zayıf</b> kaldı.</li>
+      <li><b>Symbian:</b> C++, kaynakları tutumlu kullanır; Android ve iOS öncesinin en yaygını. 2009'da Nokia devralıp vakfa bağışladı.</li>
+      <li><b>MeeGo:</b> Intel <b>Moblin</b> + Nokia <b>Maemo</b>. Linux temelli, açık. Nokia N9.</li>
+      <li><b>BADA:</b> <b>Samsung</b>, C++, gelişmiş <b>sensör</b> API'leri.</li>
+      <li><b>Palm OS (Garnet):</b> PDA öncüsü; kısıtlı <b>Mojo</b> geliştirme ortamı.</li>
+    </ul>`,
+    k:`<span class="mn">Her birinin tek bir izi kaldı.</span><br>BlackBerry = klavye, Windows Phone = canlı kutucuk, Symbian = Nokia, MeeGo = Moblin + Maemo, BADA = Samsung sensör, Palm = PDA ve Mojo.`,
+    w:'mobmiras' },
+
+  { id:'mobgelecek', s:'102', t:'Mobilin geleceği: 3 çıkarım',
+    h:`<ul>
+      <li><b>Ekosistem zaferi:</b> iyi çekirdek yetmez; <b>mağaza, geliştirici topluluğu ve SDK</b> platformu yaşatır.</li>
+      <li><b>Donanım soyutlaması:</b> kamera, GPS, NFC, parmak izi <b>standart API'ler</b> arkasında sunulur.</li>
+      <li><b>Gelecek:</b> cihaz üstü yapay zekâ (<b>on-device AI</b>), giyilebilir, otonom araç, akıllı ev (<b>IoT</b>).</li>
+    </ul>`,
+    k:`<span class="mn">AVM güzel olabilir, dükkân yoksa kimse gelmez.</span><br>Windows Phone binası iyiydi, dükkânları (uygulamaları) boştu.` }
+  ]},
+
+{ id:'b10', no:10, ad:'Karar', alt:'Windows ve Linux karşılaştırması, Windows sürümleri', sayfa:'103–112',
+  ozet:'Güvenlik, çekirdek, paket, maliyet, dosya sistemi farkları; Home/Pro/Enterprise/Education ve karar matrisi.',
+  konular:[
+  { id:'guvkar', s:'103–104', t:'Güvenlik: 11.000 zararlıya karşı 800',
+    h:`<div class="cmp">
+      <div><h4>Windows</h4><p><b>11.000+</b> zararlı yazılım (geniş pazar payı, yaygın .exe). <b>Sistem odaklı</b> kontrol. Varsayılan yönetici yetkisi virüsün yayılmasını hızlandırır. Savunma: Defender, <b>SmartScreen</b>, Credential Guard, Device Guard.</p></div>
+      <div><h4>Linux</h4><p><b>800 civarı</b> zararlı. <b>Kullanıcı yönetimli</b> kontrol. Kritik dosyalar yalıtılmış. Sistem değişikliği için <b>root/sudo parolası</b> şart. Açık kod sıfır gün (zero-day) açıklarını hızla kapatır.</p></div>
+    </div>`,
+    k:`<span class="mn">Kapısı açık kalabalık çarşı ve anahtarlı site.</span><br>Çarşıda herkes gezer, hırsız da (11.000). Sitede her kapıda anahtar sorulur (sudo), hırsız az (800).` },
+
+  { id:'cekkar', s:'105', t:'Çekirdek, sürücü ve kabuk farkları',
+    h:`<ul>
+      <li><b>Çekirdek:</b> Windows NT <b>hibrit</b> (mikro çekirdek felsefesi). Linux <b>monolitik</b> ama <b>LKM</b> (yüklenebilir modül) ile genişler.</li>
+      <li><b>Çökme:</b> Windows'ta çekirdek kipi sürücü hatası <b>mavi ekran (BSOD)</b> verebilir; Linux'ta çöken servis geri kalanı kilitlemez.</li>
+      <li><b>Sürücü:</b> Windows'ta <b>WHQL</b> onaylı üretici sürücüsü. Linux'ta birçoğu <b>tersine mühendislik</b> ile yazılır, çoğu <b>çekirdeğe gömülüdür</b>.</li>
+      <li><b>Kabuk:</b> Windows cmd.exe, PowerShell; masaüstü Explorer'a bağlı. Linux Bash, Zsh; GNOME, KDE, XFCE seçilir; GUI'siz <b>SSH</b> ile yönetilir.</li>
+    </ul>`,
+    k:`<span class="mn">Windows = hibrit, Linux = monolitik + modül.</span><br>Linux tek parça kayadır ama üstüne LEGO gibi modül takılır (LKM).`,
+    w:'cekkar' },
+
+  { id:'paket', s:'106', t:'Yazılım dağıtımı: depo ve tek tek indirme',
+    h:`<div class="cmp">
+      <div><h4>Windows</h4><p>Merkezî depo yok; her program <b>kendi sitesinden</b> indirilir. Çoğu ticari ve ücretli. <b>Güncelleme parçalı:</b> her uygulama kendini ayrı günceller.</p></div>
+      <div><h4>Linux</h4><p>LibreOffice, GIMP gibi paketler hazır gelir. Resmî <b>depo</b> ve paket yöneticisi: <b>APT, DNF, Pacman</b>. <b>Birleşik güncelleme:</b> <span class="mono">apt upgrade</span> hem sistemi hem programları günceller.</p></div>
+    </div>`,
+    k:`<span class="mn">Windows = dükkân dükkân gezmek, Linux = tek hâlden alışveriş.</span><br>Hâlde her şey tek yerde, denetimli ve tek seferde yenilenir.` },
+
+  { id:'maliyet', s:'107', t:'Maliyet, bellek ve güncelleme',
+    h:`<ul>
+      <li>Rakamları aşağıdaki tabloda tahmin ederek çalış.</li>
+      <li><b>Bellek:</b> Windows'ta parçalanma ve sızıntı artabilir, <b>yeniden başlatma</b> gerekir. Linux gelişmiş <b>swap</b> yönetimiyle uzun süre açık kalır.</li>
+      <li><b>Kurulum:</b> Windows ~20 dk (yalnız OS), Linux ~<b>15 dk</b> (sürücü ve ofis <b>dâhil</b>).</li>
+      <li><b>Güncelleme:</b> Linux yılda ortalama 2–3 sürüm, çekirdek yaması <b>canlı</b> uygulanabilir. Ücretli Linux istisnası: <b>RHEL / SLES</b>.</li>
+    </ul>`,
+    k:`<span class="mn">Linux'un alt sınırı hep 0.</span><br>Lisans 0–350, destek 0–4.000. Windows 45–450 ve 200–8.000: üst sınırı da daha yüksek.`,
+    w:'maliyet' },
+
+  { id:'fskar', s:'108', t:'Dosya sistemi desteği ve tasarım kültürü',
+    h:`<ul>
+      <li><b>Windows:</b> FAT16, FAT32, NTFS, ISO 9660, UDF. <b>EXT'i doğrudan tanımaz.</b></li>
+      <li><b>Linux:</b> EXT2/3/4, ReiserFS, Btrfs, JFS, XFS, NFS <b>ve ayrıca</b> FAT, FAT32, NTFS okuyup yazar.</li>
+      <li><b>Tasarım:</b> Windows tek çatı altında, homojen. Linux'ta her dağıtımın ayrı ekibi: esneklik ama <b>iş gücü parçalanması</b>.</li>
+      <li><b>Eğitim:</b> Windows ilk ve ortaokuldan üniversiteye, genel kullanıcı düzeyi. Linux meslek lisesi, teknik yüksekokul, mühendislik: uzmanlık düzeyi.</li>
+    </ul>`,
+    k:`<span class="mn">Linux çok dil bilir, Windows yalnız kendi dilini.</span><br>Linux hem EXT hem NTFS okur; Windows EXT'e bakınca “tanımıyorum” der.` },
+
+  { id:'winsurum', s:'109–110', t:'Windows 10/11: 4 sürüm',
+    h:`<ul>
+      <li><b>Home:</b> ev kullanıcısı. <b>Domain Join, BitLocker, Hyper-V yok.</b> Uzak Masaüstü yalnız <b>client</b>. RAM en çok <b>128 GB</b>. OEM ve Retail.</li>
+      <li><b>Pro:</b> KOBİ. BitLocker, Hyper-V, Domain Join, <b>GPO</b>, Azure AD; Uzak Masaüstü client <b>ve host</b>.</li>
+      <li><b>Enterprise:</b> büyük kurum. Pro + AppLocker, Credential Guard, Device Guard… Yalnızca <b>Volume Licensing</b>.</li>
+      <li><b>Education:</b> Enterprise'ın teknik özellikleri, <b>Academic Volume</b> lisansı.</li>
+      <li>32-bit'te hepsi <b>4 GB</b> RAM; 64-bit'te Home 128 GB, diğerleri 512 GB. Hyper-V yalnız 64-bit.</li>
+    </ul>`,
+    k:`<span class="mn">Sahne: spor salonu üyeliği.</span><br>Temel üyelik (Home) → antrenörlü üyelik (Pro) → şirketin toplu üyeliği (Enterprise) → okulun toplu üyeliği, aynı imkânlar (Education).`,
+    w:'winsurum' },
+
+  { id:'kurumsal', s:'111', t:'Yalnız Enterprise ve Education\'a özel 7 araç',
+    h:`<ul>
+      <li><b>AppLocker:</b> hangi uygulamanın çalışacağına izin listesi.</li>
+      <li><b>Credential Guard:</b> kimlik bilgisi koruması · <b>Device Guard:</b> donanım kök güvenliği.</li>
+      <li><b>DirectAccess:</b> sorunsuz kurumsal VPN · <b>BranchCache:</b> şube ağ önbelleği.</li>
+      <li><b>Windows To Go:</b> USB'den çalışan taşınabilir Windows.</li>
+      <li><b>LTSB / LTSC:</b> yıllarca sabit sürüm. <b>Yalnızca Enterprise'da</b>, Education'da bile yok.</li>
+    </ul>`,
+    k:`<span class="mn">Sahne: konser alanı.</span><br>Davetli listesi (AppLocker) → isimli bileklik (Credential) → mühürlü ekipman (Device) → sanatçı kapısı (DirectAccess) → tribün büfesi (BranchCache) → seyyar sahne (To Go) → hiç değişmeyen klasik program (LTSB).` },
+
+  { id:'secim', s:'112', t:'Karar matrisi: kime hangi sistem?',
+    h:`<ul>
+      <li><b>Bireysel kullanıcı, oyuncu:</b> Windows Home / Pro (sürücü ve oyun uyumu).</li>
+      <li><b>Geliştirici, mühendis:</b> Linux: Ubuntu, Fedora, Arch (Bash, Docker, şeffaflık).</li>
+      <li><b>Veri merkezi, web sunucusu:</b> Linux Server: Debian, RHEL (uptime, SSH, düşük kaynak).</li>
+      <li><b>Geniş kurumsal BT:</b> Windows Enterprise + <b>Active Directory</b> (GPO, AppLocker, LTSB).</li>
+    </ul>`,
+    k:`<span class="mn">Oyun ve ofis yönetimi Windows, kod ve sunucu Linux.</span><br>Uçlar Windows (ev ve dev kurum), ortadaki teknik işler Linux.`,
+    w:'secim' }
   ]}
 ];
 
@@ -884,7 +1397,116 @@ disk:{g:`Diski bir kütüphane gibi düşün: raflar izler (track), raftaki kutu
 guv:{g:`Telefon kilidini açmanın üç yolu: PIN (bildiğin şey), banka kartı (sahip olduğun şey), yüz ya da parmak izi (olduğun şey). Virüs, eline geçen bir dosyanın içine saklanıp çoğalır. Solucan ise ağı doldurup internetini yavaşlatan, kendi kendine yayılan bir trafik canavarıdır.`,
  ip:[`Solucan veri bütünlüğünü <b>doğrudan bozmaz</b>, kaynakları tüketir. Virüs ise programlara yerleşir ve dosya siler.`,`Tarama = bilinen imzalar. İzleme = gerçek zamanlı. Bütünlük denetimi = hash ve boyut kontrolü.`,`Biyometrik: parmak izi, retina, yüz, ses.`]},
 ag:{g:`Okuldaki ortak yazıcı (yazıcı servisi), Google Drive (dosya servisi), WhatsApp (mesaj servisi): hepsi ağ servisi. Komut yorumlayıcısı ise restorandaki garson gibidir: mutfağa (çekirdeğe) sen girmezsin, garsona söylersin. CMD'ye yazdığın komut da, masaüstünde çift tıklaman da garsona verdiğin siparişlerdir.`,
- ip:[`Telnet, FTP, Uzak Masaüstü = dağıtık sistemlerde şeffaf erişim örnekleri.`,`Komut yorumlayıcısı çoğu sistemde <b>ayrı bir program</b> (bağımsız süreç) olarak çalışır.`,`CLI'de betik örnekleri: Batch, Shell.`]}
+ ip:[`Telnet, FTP, Uzak Masaüstü = dağıtık sistemlerde şeffaf erişim örnekleri.`,`Komut yorumlayıcısı çoğu sistemde <b>ayrı bir program</b> (bağımsız süreç) olarak çalışır.`,`CLI'de betik örnekleri: Batch, Shell.`]},
+ilke:{g:`Apartmanda biri böreğini herkese tarifiyle veriyor. Kimi “tuzu fazla” diyor, tarif bir günde düzeliyor. Sen içine peynir koyuyorsun. Karşı komşu aynı mutfakta kendi gizli tatlısını yapıp satıyor; ona kimse “tarifini açıkla” demiyor. İşte 4 ilke.`,
+ ip:[`4. ilke tersine çevrilip sorulur: “Linux üzerinde yazılan her ürün açık kaynak olmak zorundadır” <b>yanlıştır</b>.`,`“Kodda ne olduğunu bilmek” = şeffaflık. “Kodu değiştirmek” = değiştirme özgürlüğü. İkisi ayrı ilke.`]},
+dogus:{g:`Bir arkadaşın yıllarca araba topluyor: kaportası, koltuğu, direksiyonu tamam, motoru yok. Başka biri hobi olarak bir motor yapıyor. İkisi birleşince yola çıkan araba GNU/Linux.`,
+ ip:[`GNU'yu kim başlattı? <b>Stallman, 1983</b>. Çekirdeği kim yazdı? <b>Torvalds, 1991</b>. Sınavda bu ikisi yer değiştirir.`,`Torvalds'ın esin kaynağı Unix değil, eğitim amaçlı <b>Minix</b> diye geçer.`,`GNU'da eksik olan parça: çekirdek.`]},
+gpl:{g:`Kütüphaneden aldığın kitabı okur, not alır, fotokopisini arkadaşına verirsin. Ama kitabın yeni baskısını yapıp “bunu yalnız ben okuyabilirim” diyemezsin.`,
+ ip:[`GPL <b>ticari kullanımı yasaklamaz</b>. Şıkta “yalnızca akademik amaçla” görürsen ele.`,`GPL = <b>General Public License</b>.`]},
+parca:{g:`Tren garına gir: gişedeki görevliye (shell) “Ankara” dersin, o da makiniste (kernel) iletir. Makasçı (GRUB) hangi hattın açılacağını seçer. Kalabalık günde yedek peron (swap) açılır.`,
+ ip:[`Kernel “açılışta yüklenir ve <b>kapanana dek bellekte kalır</b>”. Shell için böyle bir cümle yok.`,`Dual-boot sorusunun cevabı LILO/GRUB'dur, shell değildir.`,`LILO ve GRUB aynı işi yapar: ikisi de boot loader.`]},
+grafik:{g:`Boş bir tuval düşün (X Window). Bir ressam onu süslü ve bol araçlı boyar (KDE), diğeri sade ve ferah (GNOME). Tuval aynı, tablo farklı.`,
+ ip:[`X Window bir masaüstü ortamı <b>değildir</b>, masaüstlerinin altındaki temeldir.`,`KOffice, KWord, KSpread = KDE. Sürükle-bırak vurgusu da KDE'dedir.`,`Slayt KDE'nin başlangıcını 1994 diye veriyor (kaynaklarda 1996 geçer); sınavda slaytı esas al.`]},
+root:{g:`Apartmanda herkes kendi dairesinin anahtarını taşır. Kapıcı dairesinde ise bütün kapıları açan tek ana anahtar vardır: root.`,
+ ip:[`“Tüm yetkilere sahip <b>tek</b> yönetici” denirse root.`,`Kök <b>dizin</b> (root directory, /) ile root <b>kullanıcı</b> aynı kelime, farklı şey.`]},
+dagitim:{g:`Aynı motoru kullanan farklı araba modelleri gibi. Motor (Linux çekirdeği) aynı; aile arabası (Mint), kamyon (Red Hat, CentOS), parçasını kendin taktığın yarış arabası (Arch), camları filmli araba (Tails).`,
+ ip:[`RPM = Red Hat, YaST = openSUSE, Tor = Tails. Bu üçlü en çok sorulan eşleştirme.`,`En eski bağımsız dağıtım: <b>Slackware</b>.`,`Windows'tan geçen biri için: <b>Linux Mint</b>.`]},
+winlin:{g:`Eşyalı kiralık evde anahtarı alıp hemen oturursun ama duvarın içini bilemezsin (Windows). Kendi yaptırdığın evde planı bilirsin, tesisata yalnız sen dokunursun (Linux).`,
+ ip:[`Windows'ta varsayılan kullanıcı <b>yerel yönetici</b>; Linux'ta <b>kısıtlı</b>.`,`Active Directory = Windows. Samba, NFS, Apache = Linux.`,`SELinux adında Linux var: Linux'un güvenlik katmanı.`]},
+linag:{g:`Bir esnafın hem Windows'lu muhasebecisi hem Mac'li tasarımcısı var. Ortadaki Linux sunucu ikisiyle de kendi dilinde konuşur: biriyle Samba, diğeriyle AppleTalk.`,
+ ip:[`Apache/Nginx web, BIND DNS, Postfix e-posta, MySQL veritabanı.`,`Android'i Google <b>kurmadı</b>; 2005'te <b>satın aldı</b>. Kuran Andy Rubin, 2003.`,`Vendor lock-in = tek satıcıya mahkûm olmak.`]},
+
+editor:{g:`Yazlıkta internet kopuk, elektrik gidip geliyor: çakınla iş görürsün (vi, nano). Evde ise bütün mutfak takımın hazır (Kate). İkisi de yemek yapar, şartlar farklı.`,
+ ip:[`“Uzak sunucu”, “SSH”, “kurtarma modu” geçiyorsa CLI editörü.`,`nano, <b>pico</b> türevidir; vi, <b>ed</b>'in gelişmiş hâlidir.`]},
+vinano:{g:`nano, tuşların görevini yanında yazan bir kumanda gibidir. vi ise üzerinde yazı olmayan profesyonel kumandadır: ezberleyen uçar, ezberlemeyen kanal değiştiremez.`,
+ ip:[`^O kaydetmek, ^X çıkmak. “O = Out (WriteOut)”.`,`Olmayan bir dosyayı vi ile açmak hata vermez, <b>bellekte yeni dosya</b> üretir.`]},
+kate:{g:`Bakkal listesini not defterine yazarsın (KWrite). Bütün yılın fatura klasörlerini aynı anda açman gerekirse koca dolaba gidersin (Kate).`,
+ ip:[`Kate'in açılımı sorulur: <b>KDE Advanced Text Editor</b>.`,`Kate <b>kdebase</b> paketiyle gelir, ayrıca kurmak gerekmez.`]},
+ofis:{g:`Bir düğün planla: davetiye metni Writer, bütçe Calc, çiftin slayt gösterisi Impress, oturma planı Draw, davetli kayıtları Base.`,
+ ip:[`<b>Base = Access</b>, <b>Impress = PowerPoint</b>. İsminden en zor çıkan ikisi bunlar.`,`Draw ve Math'in slaytta Microsoft muadili verilmez.`]},
+tasarim:{g:`Bir kafe açıyorsun: fotoğrafları GIMP'te düzelt, logoyu Inkscape'te çiz (tabelada da fincanda da net kalsın), dükkânın 3B maketini Blender'da yap, menüyü Scribus'ta matbaaya hazırla.`,
+ ip:[`Piksel = GIMP, vektör (SVG) = Inkscape. Tek kelimeyle ayrılırlar.`,`“Gazete, dergi, broşür” = Scribus.`]},
+medya:{g:`Okul gezisi: rehberin sesini Audacity'de temizle, manzaranın 5 fotoğrafını Hugin'le tek panorama yap, siteye nasıl yükleneceğini CamStudio ile ekrandan kaydet.`,
+ ip:[`CamStudio <b>AVI</b> kaydeder, <b>SWF</b>'ye çevirir. Audacity <b>WAV, MP3, Ogg</b>.`,`Kaset/plak sayısallaştırma = Audacity.`]},
+apt:{g:`Önce marketin yeni kataloğunu alırsın (update; henüz bir şey satın almadın), sonra ürünü alırsın (install). Bitince atarsın ama rafta izi kalır (remove), izini de silersen purge.`,
+ ip:[`<b>update program güncellemez</b>, yalnızca listeyi yeniler. En klasik tuzak.`,`remove ayarları <b>bırakır</b>, purge ayarları da <b>siler</b>.`,`Sunucuda Yazılım Merkezi yoktur, çünkü grafik arayüz yoktur.`]},
+yardimci:{g:`Taşınma günü: kıyafetleri vakumlu torbaya sıkıştır (7-Zip), böcek ilacı sık (ClamWin), belgeleri tarat (PDFCreator), eski videoları diske bas (InfraRecorder).`,
+ ip:[`ClamAV Linux'un, <b>ClamWin</b> Windows'un.`,`PDFCreator bir editör değil, <b>sanal yazıcı</b>dır.`]},
+iletisim:{g:`Eşya taşıyan kamyon yolda bozulursa baştan başlamaz, kaldığı yerden devam eder (FileZilla). Postacı mektuplarını tek kutuda toplar (Thunderbird). Santral memuru bütün hatlarla aynı masadan konuşur (Pidgin).`,
+ ip:[`Thunderbird'ün yapımcısı <b>Mozilla</b> (Firefox).`,`Pidgin = <b>çoklu protokol</b>; FileZilla = FTP/SFTP/FTPS.`]},
+
+dosyayon:{g:`Kütüphanede kitabı adıyla istersin; hangi katta, hangi rafta olduğunu bilmek zorunda değilsin. Kütüphaneci adı rafa çevirir, masana getirir, “bu bölüme yalnız öğretmenler girer” der.`,
+ ip:[`“Lineer karakter dizisi → sektör/blok” = haritalama.`,`ACL ve kurtarma 3. görevde, önbellekleme 2. görevde geçer.`]},
+hdd:{g:`Pikapta plak dönerken masaya çarparsan iğne atlar. HDD'nin çalışırken 55g, dururken 350g dayanması bundan: iğne plağın üstündeyken daha kırılgandır.`,
+ ip:[`Sektör <b>donanımın</b> en küçük birimi (512 bayt), küme <b>işletim sisteminin</b> ayırdığı birim.`,`Çalışırken 55g, kapalıyken 350g. Büyük sayı kapalı olanın.`,`Seek time = kafanın izden ize gitme süresi.`]},
+ssd:{g:`Tükenmez kalemle sayfa sayfa yazarsın (page). Ama silgi yoktur; temiz sayfa istiyorsan bütün defteri yenilemen gerekir (block).`,
+ ip:[`<b>Yazma = page, silme = block.</b> Soruların yarısı bu cümlede.`,`128 page = 1 block, 1024 block = 1 plane.`,`SLC hız ve ömür, MLC kapasite.`]},
+hddssd:{g:`Okul tahtasında eski yazının üstünü silip yazarsın (HDD). Tükenmez kalemle dolu sayfaya yazamazsın, yeni sayfa gerekir (SSD). Ama defteri yere düşürsen bir şey olmaz, tahta kırılır.`,
+ ip:[`“Üstüne doğrudan yazılamaz” = <b>SSD</b>.`,`Silmede ikisi de <b>aynı</b>: yalnız dizin kaydı gider. Silinen dosyanın kurtarılabilmesi bundan.`,`ms = HDD, µs = SSD.`]},
+fat:{g:`Her çorap teki için koca bir bavul kullanmak zorundasın: FAT16'nın 32 KB'lık kümeleri böyle israf eder. FAT32 küçük kutular (4 KB) getirdi ama tek parçası 4 GB'ı geçen eşyayı almıyor.`,
+ ip:[`<b>2 GB / 2 TB / 4 GB</b>: FAT16 bölümü, FAT32 bölümü, FAT32 dosyası.`,`Kök dizinde 512 sınırı <b>FAT16</b>'da; sektörün 512 baytıyla karıştırma.`,`Slack space = küme içinde boşa giden alan.`]},
+ntfs:{g:`Muhtarlığı düşün: defterde herkesin adresi (MFT), hangi görevlinin hangi odaya gireceği listesi (ACL) ve kilitli evrak kasası (EFS) var.`,
+ ip:[`MFT = <b>NTFS</b>, inode = <b>EXT</b>. Aynı işin iki adı.`,`<b>EFS</b> dosya/klasör şifreler, <b>BitLocker</b> bütün diski.`,`Dosya adı 255 karakter, <b>Unicode</b>.`]},
+ext:{g:`Okulda adın değişse de öğrenci numaran aynı kalır. Linux da dosyayı numarasından (inode) tanır. EXT3'ün journal'ı ise kaptanın seyir defteridir: gemi sarsılırsa son yazılana bakıp devam edersin.`,
+ ip:[`Inode'un içinde <b>dosya adı yoktur</b>. “Hangisi inode'da bulunmaz?” sorusunun cevabı.`,`Journaling = <b>EXT3</b>, extents = <b>EXT4</b>.`,`EXT4: 16 TB dosya, 1 EB bölüm.`]},
+refs:{g:`Alışveriş merkezinde bir mağazayı su bassa AVM kapanmaz; o dükkânın kepengi iner, ekip tamir eder, geri kalanı çalışır.`,
+ ip:[`Resilient = <b>dirençli</b>, dayanıklı.`,`Checksum + otomatik onarım + kesintisiz çalışma = ReFS.`,`ReFS'ten Windows <b>açılmaz</b> (boot yok).`]},
+fskarsi:{g:`Taşıma aracı seçmek gibi: bisiklet (FAT32) her yere girer ama az yük alır; kilitli kamyonet (NTFS) günlük işini görür; yük gemisi (ReFS) devasa taşır ama onunla işe gidemezsin (boot yok).`,
+ ip:[`Windows boot: <b>FAT32 ve NTFS</b>, başka yok.`,`İzin yok: <b>FAT32 ve ExFAT</b>.`,`Birimler: GB < TB < PB < EB < ZB.`]},
+
+dhcp:{g:`Otele girince resepsiyon eline bir kart verir: oda numaran, katın, çıkış kapısı ve danışma hattı. Kimse “ben 305'e yerleşeyim” deyip başkasının odasına girmez; çakışma olmaz.`,
+ ip:[`Parametre sayısı = makine × 4. <b>250 × 4 = 1000</b>.`,`Gateway = <b>dışarı çıkış kapısı</b> (router). DNS = isim çözen.`,`<b>MAC adresi</b> DHCP'nin dağıttığı bir şey değildir; istemcide zaten vardır.`]},
+dora:{g:`Kiralık ev ararken grupta “ev arıyorum” yazarsın, biri “dairem var” der, sen “tutuyorum” dersin, ev sahibi anahtarı verir. Konuşma herkesin gördüğü grupta geçer: broadcast.`,
+ ip:[`D ve R <b>istemciden</b>, O ve A <b>sunucudan</b> gelir.`,`Slayta göre dört adım da <b>broadcast</b>.`,`Kiralama <b>onayı</b> = ACK, <b>seçimi</b> = Request.`]},
+dns:{g:`Annenin numarasını ezbere bilmezsin, “Anne” yazarsın; telefon rehberi numarayı bulur. Rehberde yoksa ya biri senin için sorup öğrenir (recursive) ya da “dayına sor” der (iterative).`,
+ ip:[`Tek IP – çok alan adı = <b>sanal ev sahipliği</b>.`,`ABD'de ülke takısı kullanılmaz, çünkü sistem ABD kökenlidir.`,`gov = devlet, edu = eğitim, mil = askerî, org = vakıf/STK, net = ağ omurgası.`]},
+dnssunucu:{g:`Sınıfta notu tutan (birincil), fotokopisini alan (ikincil) ve defteri olmayıp “geçen sefer hoca şunu demişti” diye hatırlayan (caching-only) üç öğrenci var.`,
+ ip:[`Elle kayıt = <b>birincil</b>. Replika = <b>ikincil</b>. Önbellek = <b>caching-only</b>.`,`Ters DNS'te oktetler <b>ters</b> yazılır, sona <b>in-addr.arpa</b> gelir.`,`Bölge transferi portu: <b>TCP 53</b>.`]},
+hosting:{g:`Yurtta oda arkadaşın gece müzik açarsa uyuyamazsın (shared'da komşu sitenin yükü seni etkiler). Dairede kapını kilitlersin (VPS). Müstakil evin tamamı senin (dedicated). Karavan ise zaten senin, sadece yer ve elektrik kiralarsın (co-location).`,
+ ip:[`Sunucu <b>donanımı kimin</b>? Müşterininse co-location, sağlayıcınınsa dedicated.`,`Root yetkisi veren en ucuz seçenek: <b>VPS/VDS</b>.`,`“Kaynak aşımı diğerlerini etkiler” = shared.`]},
+hat:{g:`Patikadan tek tek yürürsün (T1), caddeden arabalar geçer (T3), otobandan şehirler arası trafik akar (OC3). Otoban yarısından çok dolarsa trafik tıkanır: %50 kuralı.`,
+ ip:[`<b>1,544 – 43 – 155</b> Mbps sırasını bil.`,`ASP.NET ve MsSQL = Windows Server zorunlu.`,`Slayt T3'ü 30 T1 sayıyor (standartlarda 28); sınavda slaytı esas al.`]},
+vpn:{g:`Evden ofise yerin altından gizli bir tünel kazılmış gibi (VPN): caddeden geçsen de kimse seni görmez. NAT ise büyük bir sitenin tek posta adresi gibidir; dışarıdan bakan hangi dairenin yazdığını bilmez.`,
+ ip:[`“Şifreli tünel” = VPN. “Tek genel IP'yi paylaşmak” = NAT.`,`192.168.x.x = yerel (özel) adres.`,`Telefon hattı ve modem = dial-up.`]},
+vtys:{g:`Telefon rehberin bir veritabanıdır: isim, numara, e-posta birbirine bağlı. “A ile başlayanlar” diye aramak da bir sorgudur (SQL).`,
+ ip:[`Açık kaynak ikili: <b>MySQL, PostgreSQL</b>.`,`Bankacılık ve telekom: <b>Oracle, IBM DB2</b>.`,`Sorguyu istemci <b>gönderir</b>, sunucu <b>döndürür</b>.`]},
+butun:{g:`Şirkette ilk günün: masan ve kartın verilir, kimin nerede oturduğunu öğrenirsin, odaya girip konuşursun, arşivden dosyan gelir, ertesi gün evden bağlanırsın.`,
+ ip:[`Sıra: DHCP → DNS → Web → Veritabanı → VPN/NAT.`,`Veritabanına SQL sorgusunu tarayıcı değil, <b>web sunucusu</b> atar.`]},
+
+mobtanim:{g:`Kampa giderken evdeki buzdolabını götürmezsin. Sırt çantan küçük, pilin sınırlı, hava değişken. Mobil OS de bu üçüyle yaşar: az RAM, az pil, dalgalı ağ.`,
+ ip:[`Açık kaynak mobil: <b>Android, MeeGo</b>. Diğerleri kapalı.`,`Öncelikler listesinde “ekran çözünürlüğü” ya da “disk boyutu” yoktur; <b>pil, RAM, ısı, ağ</b> vardır.`]},
+mobtarih:{g:`Evdeki eski telefon çekmecesini aç: yılan oynadığın Nokia, babanın klavyeli iş telefonu, çizik ekranlı ilk dokunmatik ve bugün cebindeki.`,
+ ip:[`<b>2007</b> = iPhone. Dokunmatik devrimin başlangıcı.`,`OHA = <b>Open Handset Alliance</b>, Android'in arkasındaki birlik.`,`Kurumsal e-posta = BlackBerry.`]},
+android:{g:`Tiyatroda seyirci yalnız oyuncuları görür (uygulamalar). Arkada yönetmen, sahne ekibi, dekor deposu ve en altta binanın elektriği vardır.`,
+ ip:[`Dalvik → ART geçişi <b>Android 5.0</b>.`,`SQLite, WebKit, OpenGL ES = <b>2. katman</b> (yerel kütüphaneler).`,`AOT = önceden derleme (ahead of time).`]},
+androidarac:{g:`Yeni taşınan bir misafir gibi: Android 6'dan önce uygulama eve girerken bütün odaların anahtarını alırdı. 6 ile birlikte her odanın kapısında ayrı ayrı izin istiyor.`,
+ ip:[`<b>6.0 Marshmallow</b>: çalışma anında izin + parmak izi. <b>7.0</b>: Vulkan.`,`Gradle/Maven derleme aracı; Android Studio/Eclipse IDE; Cordova hibrit.`]},
+ios:{g:`Denize dalarken önce yüzeye dokunursun, sonra renkli balıkları görürsün, sonra akıntıyı hissedersin, en dipte zemin vardır. iOS katmanları da ekrandan çekirdeğe böyle iner.`,
+ ip:[`Dokunma = <b>Cocoa Touch</b>, konum = <b>Core Services</b>, grafik = <b>Media</b>, BSD = <b>Core OS</b>.`,`Android <b>5</b> katman, iOS <b>4</b> katman.`,`Multitasking: <b>iOS 4.0</b>.`]},
+mobmatris:{g:`Dört farklı atölye: birinde alet çantasını herkes alabilir (Android Studio), birine yalnız kendi binasından girilir (Xcode, Mac OS zorunlu).`,
+ ip:[`Yerel kod çalıştıranlar: <b>iOS ve Symbian</b>. Sanal makine: Android (ART), Windows Phone (CLR).`,`Xcode = Mac zorunlu.`]},
+mobmiras:{g:`Kapanmış altı dükkânın tabelası hâlâ duruyor. Her tabelada tek bir şey yazıyor: klavye, canlı kutucuk, Nokia, iki ismin birleşimi, sensör, avuç içi bilgisayar.`,
+ ip:[`MeeGo = <b>Moblin (Intel) + Maemo (Nokia)</b>. Sınavın sevdiği birleşim.`,`BADA = Samsung. Symbian = Nokia ve C++.`,`Windows Phone neden bitti? Uygulama ekosistemi zenginleşemedi.`]},
+mobgelecek:{g:`Çok güzel bir AVM yap; içinde dükkân yoksa insanlar yan sokaktaki eski çarşıya gider. Platformu ayakta tutan da uygulamalardır.`,
+ ip:[`“Platformu ne yaşatır?” → mağaza, topluluk, SDK; yalnız çekirdek <b>değil</b>.`,`Gelecek başlıkları: on-device AI, giyilebilir, otonom araç, IoT.`]},
+
+guvkar:{g:`Herkesin girip çıktığı kalabalık bir çarşıda yankesici çok olur. Her kapısında anahtar sorulan sitede az. Çarşı kötü değil, kalabalık ve açık.`,
+ ip:[`<b>11.000+</b> Windows, <b>800</b> Linux.`,`Kontrol: Windows <b>sistem</b> odaklı, Linux <b>kullanıcı</b> yönetimli.`,`Zero-day'i hızla kapatan: açık kaynak incelemesi.`]},
+cekkar:{g:`Windows eşyayı üreticinin ustası kurar gibi: resmî, garantili (WHQL). Linux'ta üretici gelmeyince mahalleli cihazı söküp nasıl çalıştığını kendi çözer: tersine mühendislik.`,
+ ip:[`NT = <b>hibrit</b>, Linux = <b>monolitik + LKM</b>. İlk bölümdeki monolitik/mikroçekirdek konusunu hatırla.`,`BSOD = Windows, çekirdek kipi sürücü hatası.`,`WHQL = Microsoft'un sürücü onayı.`]},
+paket:{g:`Windows'ta ekmek için fırına, et için kasaba, ilaç için eczaneye gidersin; her dükkânın saati ayrı. Linux'ta tek büyük hâl vardır, bir araba dolusu alışverişi tek seferde yaparsın.`,
+ ip:[`APT, DNF, Pacman = paket yöneticileri.`,`<span class="mono">apt upgrade</span> hem <b>sistemi</b> hem <b>programları</b> günceller; <span class="mono">update</span> yalnız listeyi yeniler.`]},
+maliyet:{g:`İkinci el bir ev boyanmış, eşyalı ve ucuz geliyor (Linux: 15 dakikada ofisiyle hazır). Diğeri yeni ama perdesi, lambası senden (Windows: 20 dakika, sürücü ve programlar hariç).`,
+ ip:[`15 dk olan Linux ve <b>her şey dâhil</b>; 20 dk olan Windows ve <b>yalnız OS</b>.`,`Linux'ta ücretli olanlar: <b>RHEL, SLES</b>.`,`Rakam sorusunda önce “0'la başlıyor mu?” diye bak: Linux.`]},
+fskar:{g:`Linux birkaç dil bilen bir turist gibi her masaya oturur. Windows kendi dilini konuşur; EXT masasına gelince anlamaz.`,
+ ip:[`Windows <b>EXT okuyamaz</b>, Linux <b>NTFS okur ve yazar</b>.`,`Btrfs, XFS, JFS, ReiserFS = Linux tarafı. ISO 9660 ve UDF = optik disk.`]},
+winsurum:{g:`Spor salonunda temel üyelikle yalnız aletlere girersin (Home). Antrenör ve sauna Pro'da. Şirketin toplu üyeliği her şeyi açar (Enterprise). Okulun toplu üyeliği de aynı kapıları açar, sadece sözleşmesi farklıdır (Education).`,
+ ip:[`BitLocker, Hyper-V, Domain Join: Home'da <b>yok</b>, Pro'dan itibaren var.`,`Home Uzak Masaüstünde yalnız <b>client</b>: başkasına bağlanır, kendisine bağlanılamaz.`,`Enterprise tek tek satılmaz: <b>Volume Licensing</b>.`]},
+kurumsal:{g:`Büyük bir konserde kapıda davetli listesi, kolda isimli bileklik, mühürlü ekipman kasaları, sanatçıya özel kapı, tribüne yakın büfe ve kamyondan açılan seyyar sahne vardır.`,
+ ip:[`Yedi aracın hiçbiri <b>Home ve Pro</b>'da yok.`,`<b>LTSB/LTSC</b> tek istisna: Education'da da yok, yalnız Enterprise.`,`USB'den Windows = <b>Windows To Go</b>. Şube önbelleği = <b>BranchCache</b>.`]},
+secim:{g:`Arkadaşın “hangisini kurayım?” diye soruyor. İlk sorun “ne yapacaksın?” olmalı: oyun mu, kod mu, sunucu mu, bin kişilik şirket mi?`,
+ ip:[`Soru kökünde “GPO” ya da “binlerce cihaz” varsa Windows Enterprise + AD.`,`“Docker”, “Bash” varsa Linux masaüstü; “uptime”, “SSH” varsa Linux Server.`]}
 };
 
 /* ---------- Büyük benzetme: bilgisayar bir restorandır ---------- */
@@ -912,10 +1534,24 @@ const RESTORAN = [
  ['Multiprocessing / multiprogramming','Birden çok şef / tek şef, çok tencere','Çok şef aynı tezgâhı paylaşır. Tek şef ise beklerken başka tencereye geçer.','b3'],
  ['Batch / interactive','Catering / masada sipariş','Catering menüsü önceden hazırlanır ve sırayla çıkar. Masada garsonla anlık konuşursun.','b3'],
  ['Gerçek zamanlı','Fırındaki sufle','Bir dakika geç kalırsa doğru tarif bile işe yaramaz: zaman hayati.','b3'],
- ['Performans kriterleri','Restoranın puanı','Lezzet (etkinlik), hız, boşta şef yok (MİB opt.), saatte çok tabak (throughput), şikâyetsiz (güvenirlik), bakımlı (süreklilik), küçük ama tam (kompakt).','b3']
+ ['Performans kriterleri','Restoranın puanı','Lezzet (etkinlik), hız, boşta şef yok (MİB opt.), saatte çok tabak (throughput), şikâyetsiz (güvenirlik), bakımlı (süreklilik), küçük ama tam (kompakt).','b3'],
+ ['Açık kaynak','Tarifi duvarda yazan restoran','Herkes tarifi okur, hatasını söyler, kendi mutfağında değiştirir.','b5'],
+ ['Root kullanıcı','Bütün anahtarları taşıyan patron','Kasayı, kileri, personel listesini yalnız o açar.','b5'],
+ ['Boot loader (GRUB)','Sabah kapıda “bugün hangi menü?” diyen kişi','Aynı mekânda Windows menüsü mü Linux menüsü mü, seçtirir.','b5'],
+ ['Paket deposu (APT)','Tek güvenilir toptancı','Malzeme rastgele pazardan değil, denetimli tek yerden gelir.','b6'],
+ ['SSD page / block','Tek kullanımlık adisyon koçanı','Boş yaprağa yazarsın; temiz yaprak için koçanın tamamı değişir.','b7'],
+ ['Journaling (EXT3)','Kasadaki işlem defteri','Elektrik kesilse bile son satıra bakıp kaldığın yerden devam edersin.','b7'],
+ ['ACL','Kiler kapısındaki isim listesi','Kim girer, kim yalnız bakar, kim malzeme alır: hepsi yazılı.','b7'],
+ ['DHCP','Masa veren karşılama görevlisi','Gelene boş masayı verir; iki müşteri aynı masaya oturmaz.','b8'],
+ ['DNS','Rezervasyon defteri','“Ayşe Hanım\'ın masası?” dersin, defter 12 numara der.','b8'],
+ ['NAT','Restoranın tek telefon hattı','Dışarıdan herkes aynı numarayı görür, içeride kimin konuştuğunu bilmez.','b8'],
+ ['VPN','Mutfağa açılan gizli geçit','Dışarıdaki aşçı, kimse görmeden içeri girip kendi tezgâhında çalışır.','b8'],
+ ['Mobil işletim sistemi','Yemek kamyoneti','Aynı iş, küçük mutfak: gaz, yer ve elektrik sınırlı.','b9'],
+ ['Uygulama ekosistemi','Menünün zenginliği','Mutfak ne kadar iyi olursa olsun, menü boşsa müşteri gelmez.','b9'],
+ ['Active Directory / GPO','Zincir restoranın genel merkezi','Tek karar bütün şubelere aynı anda uygulanır.','b10']
 ];
 
-/* ---------- Zincirler: 3. ve 4. bölümün listeleri, her biri TEK ve AYRI bir sahnede.
+/* ---------- Zincirler: 3. bölümden itibaren listeler, her biri TEK ve AYRI bir sahnede.
    adim: [kavram, sahnedeki karşılığı, sıradaki adımı buldurmak için soru] ---------- */
 const LISTELER = [
 {id:'perspektif', konu:'mercek', ad:'4 sınıflandırma perspektifi', sahne:'Araba galerisi',
@@ -987,7 +1623,97 @@ const LISTELER = [
  adim:[['Şifreleme','Kapıyı kilitle: anahtarı olmayan giremez.','İlk önlem?'],
        ['Virüs tarama','Kapıda aranan listesine bak. (bilinen imzalar)','Gelenin kim olduğunu nasıl kontrol edersin?'],
        ['Virüs izleme','Güvenlik kamerasından canlı izle. (gerçek zamanlı)','İçeridekileri o an nasıl takip edersin?'],
-       ['Bütünlük denetimi','Akşam sayım: eksik ya da değişen var mı? (boyut ve hash)','Gün sonunda neyi kontrol edersin?']]}
+       ['Bütünlük denetimi','Akşam sayım: eksik ya da değişen var mı? (boyut ve hash)','Gün sonunda neyi kontrol edersin?']]},
+{id:'ilke4', konu:'ilke', ad:'Açık kaynağın 4 ilkesi', sahne:'Komşunun börek tarifi',
+ mantik:'Bir tarifin başına gelenler, sırayla: önce okursun, sonra hatası düzelir, sonra değiştirirsin, en son para kazanırsın.',
+ adim:[['Şeffaflık ve kod denetimi','Tarif açıkça yazılı, içinde ne var biliyorsun.','Tarifi eline alınca ilk ne yaparsın?'],
+       ['Hızlı hata giderme','“Tuzu fazla” diyen on kişi çıkar, bir günde düzelir.','Tarifi çok kişi deneyince ne olur?'],
+       ['Değiştirme ve eklenti özgürlüğü','İçine peynir eklersin.','Kendi damak tadın için ne yaparsın?'],
+       ['Geliştirici ve şirket esnekliği','Aynı mutfakta kendi gizli tatlını yapıp satarsın.','İş kurmak istersen?']]},
+{id:'parca4', konu:'parca', ad:'Linux\'un 4 parçası', sahne:'Tren garı',
+ mantik:'Trene binene kadar karşılaştıkların: önce makas hattı açar, makinist treni alır, sen gişeye derdini anlatırsın, kalabalıksa yedek peron açılır.',
+ adim:[['Boot loader (LILO/GRUB)','Makasçı: bugün hangi hat? Windows mu Linux mu?','Hangi hattın açılacağını kim seçer?'],
+       ['Kernel','Makinist: tren hareket ettiği sürece yerinden kalkmaz.','Treni kim sürer?'],
+       ['Shell','Gişe: isteğini söylersin, içeri iletir.','Yolcu derdini kime anlatır?'],
+       ['Swap','Yedek peron: gar dolunca açılır.','Gar dolarsa ne açılır?']]},
+{id:'apt4', konu:'apt', ad:'4 APT komutu', sahne:'Market alışverişi',
+ mantik:'Bir ürünün marketteki ömrü: kataloğa bakarsın, alırsın, atarsın, izini silersin.',
+ adim:[['update','Yeni kataloğu al. Henüz hiçbir şey satın almadın.','Alışverişten önce neye bakarsın?'],
+       ['install','Ürünü sepete at, eve getir.','Sonra?'],
+       ['remove','Ürünü çöpe at, ama rafta lekesi kaldı. (ayarlar durur)','Artık istemiyorsun:'],
+       ['purge','Lekeyi de sil. (ayarlar da gider)','İz kalmasın istersen?']]},
+{id:'hdd5', konu:'hdd', ad:'HDD\'nin 5 parçası', sahne:'Pikapta plak',
+ mantik:'Plağı koy, iğneyi indir. Sonra gözünü plağa yaklaştır: oluk, oluğun bir parçası, birkaç parçadan oluşan şarkı.',
+ adim:[['Plaka (platter)','Dönen plak.','Pikaba ilk ne koyarsın?'],
+       ['Kafa (head)','İğne.','Plağın üstüne ne iner?'],
+       ['İz (track)','Plaktaki halka oluklar.','İğne neyin içinde gider?'],
+       ['Sektör (512 bayt)','Oluğun küçük bir parçası.','Oluğu bölersen?'],
+       ['Küme (cluster)','Birkaç parçadan oluşan şarkı. OS yer verirken bunu kullanır.','Parçaları gruplarsan?']]},
+{id:'fsevrim', konu:'fskarsi', ad:'Dosya sistemlerinin evrimi', sahne:'Defterden akıllı kasaya',
+ mantik:'Bir dükkânın kayıt tutma yöntemi gelişiyor: basit liste, büyük liste, olay günlüğü, kendi kendini kontrol eden kasa.',
+ adim:[['FAT16','Tek sayfalık liste, 512 satırla sınırlı.','En ilkel kayıt?'],
+       ['FAT32','Daha kalın liste. Ama tek kayıt 4 GB\'ı geçemez.','Liste büyüdü:'],
+       ['NTFS (MFT, ACL)','Muhtar defteri: adresler ve kimin girebileceği yazılı.','İzinler ve merkezî tablo geldi:'],
+       ['ReFS','Kendini kontrol edip onaran akıllı kasa.','Kendi kendini onaran?']]},
+{id:'dhcp4', konu:'dhcp', ad:'DHCP\'nin verdiği 4 bilgi', sahne:'Otele giriş',
+ mantik:'Resepsiyondaki kartta yazanlar, kendi odandan dışarıya doğru: odan, katın, çıkış kapısı, danışma.',
+ adim:[['IP adresi','Oda numaran. Kimseninkiyle aynı değil.','Resepsiyon ilk ne verir?'],
+       ['Alt ağ maskesi','Hangi katta olduğun; komşuların kim.','Odanın bulunduğu yer?'],
+       ['Varsayılan ağ geçidi','Dışarı çıkış kapısı. (router)','Otelden dışarı nereden çıkarsın?'],
+       ['DNS sunucu adresi','Danışma: ismi söylersin, yerini bulur.','Bir yeri adıyla sormak için?']]},
+{id:'dora4', konu:'dora', ad:'DORA adımları', sahne:'Kiralık ev aramak',
+ mantik:'Mahalle grubunda herkesin gördüğü bir konuşma. Sen sorarsın, ev sahibi cevaplar; sen seçersin, ev sahibi onaylar.',
+ adim:[['Discover','“Ev arıyorum!”','Gruba ilk ne yazarsın?'],
+       ['Offer','“Benim boş dairem var.”','Ev sahibi ne der?'],
+       ['Request','“Tamam, onu tutuyorum.”','Beğendin, ne dersin?'],
+       ['ACK','“Anlaştık, anahtar burada.”','Ev sahibi nasıl bitirir?']]},
+{id:'host4', konu:'hosting', ad:'4 hosting türü', sahne:'Nerede kalıyorsun?',
+ mantik:'Paylaşımdan sahipliğe doğru: oda arkadaşın var, kendi dairen var, evin tamamı senin, evin kendisi de senin.',
+ adim:[['Shared','Yurt odası: herkes aynı mutfağı kullanır.','En ucuzu, herkesle ortak?'],
+       ['VPS / VDS','Apartman dairesi: bina ortak, kapı senin. (root yetkisi)','Bina ortak ama kapı kilitli?'],
+       ['Dedicated','Kiralık müstakil ev: tamamı sana ayrılmış.','Komşusuz ama kiralık?'],
+       ['Co-location','Kendi karavanın: yalnız yer, elektrik ve su kiralarsın.','Ev senin, yer kiralık?']]},
+{id:'servis5', konu:'butun', ad:'5 servisin çalışma sırası', sahne:'Şirkette ilk gün',
+ mantik:'İşe başladığın günün sırası.',
+ adim:[['DHCP','Masan ve kartın verilir.','Kapıdan girince ilk ne alırsın?'],
+       ['DNS','“Muhasebe nerede?” diye sorarsın.','Aradığın kişinin yerini nasıl bulursun?'],
+       ['Web sunucusu','Odasına girer, konuşursun.','Yerini buldun, sonra?'],
+       ['Veritabanı','O da arşivden dosyanı çıkarır.','Bilgi aslında nereden gelir?'],
+       ['VPN / NAT','Ertesi gün evden çalışırsın.','Ofis dışından?']]},
+{id:'cag4', konu:'mobtarih', ad:'Mobilin 4 çağı', sahne:'Eski telefon çekmecesi',
+ mantik:'Çekmecenin en altından en üstüne: en eski telefon en altta.',
+ adim:[['Öncü çağ (Palm, Symbian)','En altta tuşlu Nokia.','Çekmecenin dibinde ne var?'],
+       ['Kurumsal çağ (BlackBerry, Windows CE)','Babanın klavyeli iş telefonu.','Onun üstünde?'],
+       ['Dokunmatik devrim (iPhone, Android)','2007: çizik ekranlı ilk dokunmatik.','Tuşlar ne zaman bitti?'],
+       ['Konsolidasyon (Android ve iOS)','Bugün herkesin cebinde iki çeşit var.','Sonunda kaç rakip kaldı?']]},
+{id:'and5', konu:'android', ad:'Android\'in 5 katmanı (alttan üste)', sahne:'Tiyatro binası',
+ mantik:'Binayı temelden sahneye doğru çık.',
+ adim:[['Linux çekirdeği','Binanın temeli ve elektriği.','En altta ne var?'],
+       ['Yerel kütüphaneler','Dekor ve kostüm deposu. (SQLite, WebKit, OpenGL ES)','Hazır malzemeler nerede durur?'],
+       ['Android Runtime (ART)','Sahne ekibi: oyunu fiilen çalıştırır.','Oyunu kim çalıştırır?'],
+       ['Uygulama çatısı','Yönetmen: oyunculara neyi nasıl yapacaklarını verir. (API)','Oyunculara kim yol gösterir?'],
+       ['Uygulamalar','Seyircinin gördüğü oyuncular.','Seyirci kimi görür?']]},
+{id:'ios4', konu:'ios', ad:'iOS\'un 4 katmanı (üstten alta)', sahne:'Denize dalmak',
+ mantik:'Yüzeyden dibe in.',
+ adim:[['Cocoa Touch','Suyun yüzeyine dokunursun.','İlk temas?'],
+       ['Media','Renkli balıklar: görüntü ve ses.','Biraz inince ne görürsün?'],
+       ['Core Services','Akıntı: görünmez ama her şeyi taşır. (konum, dosya, ağ)','Görünmeden taşıyan?'],
+       ['Core OS','Deniz tabanı.','En dipte?']]},
+{id:'win4', konu:'winsurum', ad:'Windows\'un 4 sürümü', sahne:'Spor salonu üyeliği',
+ mantik:'Üyelik büyüdükçe açılan kapı artar. Sonuncusu Enterprise ile aynı kapıları açar, yalnız sözleşmesi okul içindir.',
+ adim:[['Home','Temel üyelik: yalnız aletler.','En basit üyelik?'],
+       ['Pro','Antrenör ve sauna eklendi. (BitLocker, Hyper-V, Domain)','Kendi işini yapan için?'],
+       ['Enterprise','Şirketin toplu üyeliği. (Volume)','Büyük şirket için?'],
+       ['Education','Okulun toplu üyeliği. (Academic Volume)','Okul için?']]},
+{id:'ent7', konu:'kurumsal', ad:'Enterprise\'ın 7 özel aracı', sahne:'Konser alanı',
+ mantik:'Konser alanına kapıdan gir, sahneye doğru yürü.',
+ adim:[['AppLocker','Kapıda davetli listesi: listede yoksa giremez.','Kapıda neye bakılır?'],
+       ['Credential Guard','Kolundaki isimli bileklik: kimliğin korunur.','Girince koluna ne takılır?'],
+       ['Device Guard','Mühürlü ekipman kasaları: donanım güvenliği.','Ses cihazları nasıl korunur?'],
+       ['DirectAccess','Sanatçıya özel kapı: her yerden içeri. (kurumsal VPN)','Sanatçı nereden girer?'],
+       ['BranchCache','Tribün büfesi: ana depoya gitmeden yakından alırsın. (şube önbelleği)','Uzak tribündekiler suyu nereden alır?'],
+       ['Windows To Go','Seyyar sahne: taşı, her yerde kur. (USB)','Konser başka şehre nasıl taşınır?'],
+       ['LTSB / LTSC','Yıllardır değişmeyen klasik program.','Hiç değişmeyen ne?']]}
 ];
 
 /* ---------- En çok karışan ikililer ---------- */
@@ -1006,7 +1732,27 @@ const KARISANLAR = [
  ['Hız','İş yapma süresi','Hız: bir işin cevabı ne kadar çabuk geliyor? İş yapma süresi: birim zamanda kaç iş bitiyor (throughput)?'],
  ['Sunucu','Ana çatı','Sunucu ağ üzerinden çok kullanıcıya hizmet eder. Ana çatı yoğun G/Ç isteyen devasa işler içindir, ölçeğin en ucu.'],
  ['Tespit','Kurtarma','Tespit: grafikte döngüyü bul (tahlil). Kurtarma: işlemi sonlandır ya da kaynağı geri al (tedavi).'],
- ['Döngüdeki “zaman paylaşımı”','Mimarideki “zaman paylaşımı”','Aynı fikir iki yerde geçer: döngüde OS\'nin sürekli yaptığı iş, mimaride bir sistem türü. İkisinde de CPU sırayla dağıtılır.']
+ ['Döngüdeki “zaman paylaşımı”','Mimarideki “zaman paylaşımı”','Aynı fikir iki yerde geçer: döngüde OS\'nin sürekli yaptığı iş, mimaride bir sistem türü. İkisinde de CPU sırayla dağıtılır.'],
+ ['Stallman','Torvalds','Stallman 1983\'te GNU\'yu başlattı (araçlar). Torvalds 1991\'de çekirdeği yazdı.'],
+ ['Kernel','Shell','Kernel donanımı yönetir ve kapanana dek bellekte kalır. Shell komutunu alıp kernel\'a iletir.'],
+ ['X Window','KDE / GNOME','X Window grafik temelidir (tuval). KDE ve GNOME onun üstündeki masaüstleridir (tablo).'],
+ ['apt update','apt upgrade','update yalnız listeyi yeniler. upgrade sistemi ve programları günceller.'],
+ ['remove','purge','remove programı kaldırır, ayarlar kalır. purge ayarları da siler.'],
+ ['GIMP','Inkscape','GIMP piksel (fotoğraf). Inkscape vektör (logo, SVG).'],
+ ['Sektör','Küme','Sektör diskin en küçük parçası (512 bayt). Küme, OS\'nin tek seferde ayırdığı sektör grubu.'],
+ ['Page','Block','Page 4 KB: yazılan en küçük birim. Block 512 KB: silinen en küçük birim.'],
+ ['MFT','Inode','MFT NTFS\'nin merkezî dosya tablosu. Inode Linux\'ta her dosyanın kimlik kartı; adı içermez.'],
+ ['EXT3','EXT4','EXT3 journaling getirdi (günlük). EXT4 extents getirdi (parçalanmayı önler).'],
+ ['EFS','BitLocker','EFS dosya ve klasörü, BitLocker bütün sürücüyü şifreler.'],
+ ['DHCP','DNS','DHCP sana adres verir. DNS ismi adrese çevirir.'],
+ ['Recursive','Iterative','Recursive: sunucu gidip cevabı getirir. Iterative: “şu sunucuya sor” der.'],
+ ['Birincil DNS','İkincil DNS','Birincilde kayıt elle girilir. İkincil birincilden kopyalar.'],
+ ['VPN','NAT','VPN şifreli tünel (gizlilik). NAT tek IP\'yi paylaşma (adres çevirisi).'],
+ ['Dedicated','Co-location','Dedicated\'de sunucu sağlayıcının, tamamı sana kiralı. Co-location\'da sunucu senin, yer kiralık.'],
+ ['Dalvik','ART','Dalvik eski sanal makine. Android 5.0 ile yerine ART geldi (önceden derleme).'],
+ ['Monolitik (Linux)','Hibrit (Windows NT)','Linux tek büyük çekirdek ve takılıp çıkan modüller (LKM). NT mikro çekirdek fikriyle karışık tasarım.'],
+ ['Enterprise','Education','Teknik özellikleri neredeyse aynı. Lisans farklı (Volume / Academic) ve LTSC yalnız Enterprise\'da.'],
+ ['Credential Guard','Device Guard','Credential kimlik bilgisini, Device donanım kök güvenliğini korur.']
 ];
 
 /* ---------- Soru bankası: [bölüm, soru, [doğru, yanlış...], açıklama] ---------- */
@@ -1341,7 +2087,267 @@ const SORULAR = [
 [4,"Hangisi uzak kaynaklara ağ üzerinden erişime örnek değildir?",["BitLocker","Telnet","FTP","Uzak Masaüstü"],"BitLocker disk şifrelemedir, ağ servisi değildir.","ag","olumsuz"],
 [4,"Oyun oynarken arka planda inen güncelleme, internet kopunca verinin gelmesini bekliyor. Bu işlem hangi durumdadır?",["Bekliyor","Hazır","Yeni","İşlem sonu"],"Dışarıdan veri (G/Ç) bekleniyor: Bekliyor. CPU bekleseydi Hazır olurdu.","durum","senaryo"],
 [4,"Yeni yazıcı aldın, sadece sürücüsünü kurdun; Word'deki “Yazdır” düğmesi hiç değişmeden çalışıyor. Word'ün değişmeden kalmasını sağlayan hangisidir?",["Aygıt bağımsız bölüm","Aygıt sürücüsü","Kontrol birimi (CU)","Komut yorumlayıcısı"],"Uygulama hep aynı “yazdır” çağrısını yapar; değişen yalnızca sürücüdür.","gc","senaryo"],
-[4,"İşletim sisteminin temel alt sistem sayısı ve bir işlemin temel durum sayısı sırasıyla kaçtır?",["8 ve 5","5 ve 8","8 ve 4","6 ve 5"],"8 alt sistem (fotoğrafın yolculuğu), 5 durum (kargo).","sekiz","sayisal"]
+[4,"İşletim sisteminin temel alt sistem sayısı ve bir işlemin temel durum sayısı sırasıyla kaçtır?",["8 ve 5","5 ve 8","8 ve 4","6 ve 5"],"8 alt sistem (fotoğrafın yolculuğu), 5 durum (kargo).","sekiz","sayisal"],
+[5,"Kullanıcının yazılımın içinde ne olduğunu tam olarak bilebilmesi hangi ilkeyle ilgilidir?",["Şeffaflık ve kod denetimi","Hızlı hata giderme","Geliştirici ve şirket esnekliği","Değiştirme ve eklenti özgürlüğü"],"Kaynak kodu GPL gereği herkese açıktır: şeffaflık.","ilke","klasik"],
+[5,"Linux üzerinde muhasebe programı yazan bir şirket, programının kodunu kapalı tutup satmak istiyor. Hangisi doğrudur?",["Yapabilir, açık kaynak zorunluluğu yoktur","Yapamaz, Linux'ta her program açık olmalıdır","Yapabilir, ama programı ücretsiz dağıtmalıdır","Yapamaz, önce GNU projesinden izin almalıdır"],"4. ilke: Linux üzerinde geliştirilen ürün açık kaynak yapılmak zorunda değildir.","ilke","senaryo"],
+[5,"Hangisi açık kaynağın dört temel ilkesinden biri değildir?",["Tek satıcıya bağlılık","Hızlı hata giderme","Şeffaflık ve kod denetimi","Değiştirme özgürlüğü"],"Açık kaynak tam tersine satıcı bağımlılığından kurtarır.","ilke","olumsuz"],
+[5,"Aşağıdaki ifadeler sırasıyla doğru (D) ya da yanlış (Y) olarak işaretlenirse hangisi elde edilir?<br>– Güvenlik açıkları dünya çapındaki topluluk sayesinde hızla kapanır.<br>– Kullanıcı yazılımı değiştiremez, yalnızca kodu okuyabilir.<br>– Kullanıcı ek modül geliştirebilir.",["D, Y, D","D, D, D","D, Y, Y","Y, D, Y"],"Değiştirme ve eklenti özgürlüğü 3. ilkedir.","ilke","dy"],
+[5,"Açık kaynak yazılımda hataların kısa sürede bulunup çözülmesini dünya çapındaki ______ sağlar.",["geliştirici topluluğu","lisans denetçileri","donanım üreticileri","satış temsilcileri"],"2. ilke: hızlı hata giderme, topluluk sayesinde.","ilke","bosluk"],
+[5,"GNU projesini 1983'te başlatan kişi kimdir?",["Richard Stallman","Linus Torvalds","Dennis Ritchie","Andrew Tanenbaum"],"Stallman GNU'yu, Torvalds çekirdeği başlattı.","dogus","klasik"],
+[5,"Linus Torvalds ilk çekirdeği yazarken hangi sistemden esinlenmiştir?",["Minix","MS-DOS","Netware","OS/2"],"Minix, eğitim amaçlı bir sistemdi.","dogus","klasik"],
+[5,"GNU projesinin araçları hazırdı ancak ______ eksikti; bu parçayı Linux tamamladı.",["çekirdek","derleyici","kütüphane","düzenleyici"],"Araba hazırdı, motoru (çekirdek) yoktu.","dogus","bosluk"],
+[5,"Olayların eskiden yeniye doğru sırası hangisidir?",["GNU projesi → ilk çekirdek → Linux 0.01","İlk çekirdek → GNU projesi → Linux 0.01","Linux 0.01 → ilk çekirdek → GNU projesi","GNU projesi → Linux 0.01 → ilk çekirdek"],"1983 → Ağustos 1991 → 5 Ekim 1991.","dogus","siralama"],
+[5,"İlk resmî sürüm olan Linux 0.01 ne zaman duyuruldu?",["5 Ekim 1991","5 Ekim 1983","17 Mayıs 1994","1 Ocak 2003"],"Ağustos 1991 ilk çekirdek, 5 Ekim 1991 ilk resmî sürüm.","dogus","sayisal"],
+[5,"GPL kısaltmasının açılımı hangisidir?",["General Public License","Global Program License","GNU Private License","General Program Library"],"GPL = General Public License (Genel Kamu Lisansı).","gpl","klasik"],
+[5,"Bir şirket GPL lisanslı bir programın kodunu alıp geliştirdi ve yeni sürümü kaynak kodunu vermeden dağıttı. Hangi kural çiğnendi?",["Türetilmiş kod şartı","Sınırsız kullanım hakkı","Kopyalama serbestliği","Ticari satış yasağı"],"GPL kodundan üretilen sürümün kaynağı gizlenemez. GPL'de “ticari satış yasağı” diye bir kural yoktur.","gpl","senaryo"],
+[5,"Hangisi GPL'nin tanıdığı haklardan biri değildir?",["Türetilen kodu gizleme","Kaynak kodu inceleme","Programı kopyalama","Ticari amaçla çalıştırma"],"Türetilmiş kodu gizlemek yasaktır, diğerleri haktır.","gpl","olumsuz"],
+[5,"GPL ile ilgili:<br>I. Yazılım ticari amaçla da kullanılabilir.<br>II. Yazılım yalnızca akademik kurumlarca kopyalanabilir.<br>III. Türetilen sürümün kaynak kodu gizlenemez.<br>Yukarıdakilerden hangileri doğrudur?",["I ve III","Yalnız III","I ve II","II ve III"],"II yanlış: kopyalama ve dağıtım herkese serbesttir.","gpl","oncul"],
+[5,"GPL'ye göre yazılım ticari, kişisel veya ______ her amaçla serbestçe çalıştırılabilir.",["akademik","gizli","bölgesel","süreli"],"Sınırsız kullanım kuralı.","gpl","bosluk"],
+[5,"Sistem açılışında belleğe yüklenen ve kapanana dek bellekte kalan parça hangisidir?",["Kernel","Shell","Swap","GRUB"],"Çekirdek, sistem açık olduğu sürece bellektedir.","parca","klasik"],
+[5,"Bilgisayarını açınca “Windows mu, Linux mu?” diye soran bir menü geliyor. Bu menüyü hangisi gösterir?",["GRUB","Shell","Kernel","Swap"],"Boot loader (LILO/GRUB) dual-boot'u düzenler.","parca","senaryo"],
+[5,"Linux sisteminin parçaları için hangi eşleştirme doğrudur?",["Shell – komut yorumlayıcı","Swap – komut yorumlayıcı","Kernel – önyükleyici","GRUB – sanal bellek"],"Shell komutu alıp çekirdeğe iletir.","parca","eslestirme"],
+[5,"Fiziksel RAM yetmediğinde sabit diskin ______ olarak ayrılan bölümü kullanılır.",["swap","root","shell","boot"],"Swap = sanal bellek alanı.","parca","bosluk"],
+[5,"Slayta göre Linux'un kök bölümü hangi dosya sistemleriyle formatlanır?",["Ext2/Ext4 veya Reiser","FAT16, FAT32 veya ExFAT","NTFS veya Windows ReFS","ISO 9660 veya UDF"],"Root bölümü Ext2/Ext4 ya da Reiser ile biçimlendirilir.","parca","klasik"],
+[5,"Linux'ta grafik arayüzün temelini oluşturan ve 20'den fazla pencere yöneticisini destekleyen yapı hangisidir?",["X Window","GNOME","KOffice","Cinnamon"],"X Window (X11) tuvaldir; KDE ve GNOME onun üstüne çizilir.","grafik","klasik"],
+[5,"KWord, KSpread ve KPresenter hangi masaüstünün ofis paketinde yer alır?",["KDE","GNOME","XFCE","MATE"],"K ile başlayanlar KDE'nin KOffice paketidir.","grafik","eslestirme"],
+[5,"Kolay yapılandırılan menüleri olan, modern, sade ve esnek bir Linux masaüstü isteyen birine slayta göre hangisi önerilir?",["GNOME","KOffice","X Window","LILO"],"GNOME: modern, sade, esnek.","grafik","senaryo"],
+[5,"Aşağıdaki ifadeler sırasıyla doğru (D) ya da yanlış (Y) olarak işaretlenirse hangisi elde edilir?<br>– X Window bir ofis paketidir.<br>– KDE gelişmiş sürükle-bırak teknolojisiyle bilinir.<br>– GNOME bir masaüstü ortamıdır.",["Y, D, D","D, D, Y","D, Y, Y","Y, Y, D"],"X Window grafik arayüzün temelidir.","grafik","dy"],
+[5,"KDE açılımındaki “D” harfi ______ sözcüğünün karşılığıdır.",["Desktop","Debian","Driver","Data"],"K Desktop Environment.","grafik","bosluk"],
+[5,"Linux'ta tüm dosya ve süreçlere sınırsız erişimi olan kullanıcı hangisidir?",["root","guest","shell","admin$"],"Root, en yetkili tek yöneticidir.","root","klasik"],
+[5,"Hangisi slayta göre yalnızca root'a ait görevlerden biri değildir?",["Kendi belgesini düzenlemek","Yeni kullanıcı hesabı açmak","Ağ servislerini yönetmek","Tam sistem yedeği almak"],"Herkes kendi belgesini düzenler; diğerleri yönetici işidir.","root","olumsuz"],
+[5,"Sıradan bir kullanıcı hesabına virüs bulaştı ama sistem dosyaları zarar görmedi. Linux'ta bunun nedeni nedir?",["Kullanıcının yetkisi kısıtlıdır","Kernel virüsleri otomatik siler","Swap alanı virüsü yavaşlatır","X Window dosyaları şifreler"],"Sıradan kullanıcı sistem alanına erişemediği için zarar veremez.","root","senaryo"],
+[5,"Root kullanıcısıyla ilgili:<br>I. İzin gruplarını belirler.<br>II. Kullanıcı hesabı silebilir.<br>III. Yetkileri sıradan kullanıcıyla aynıdır.<br>Yukarıdakilerden hangileri doğrudur?",["I ve II","Yalnız I","II ve III","I, II ve III"],"III yanlış: root sınırsız yetkilidir.","root","oncul"],
+[5,"Linux'ta yedekleme, felaket kurtarma ve izin hiyerarşisi oluşturma ______ kullanıcısının sorumluluğundadır.",["root","misafir","masaüstü","ağ"],"Slayt: yedekleme ve güvenlik root'un işi.","root","bosluk"],
+[5,"Hangi dağıtım–özellik eşleştirmesi doğrudur?",["openSUSE – YaST","Tails – RPM","Pardus – Tor","CentOS – Cinnamon"],"YaST openSUSE, RPM Red Hat, Tor Tails, Cinnamon Mint.","dagitim","eslestirme"],
+[5,"Bir gazeteci internette iz bırakmadan, trafiği Tor üzerinden geçirerek çalışmak istiyor. Hangi dağıtımı seçmeli?",["Tails","Ubuntu","CentOS 7","openSUSE"],"Tails gizlilik odaklıdır, bütün trafik Tor'dan geçer.","dagitim","senaryo"],
+[5,"Windows'tan geçişi kolaylaştıran Cinnamon ve MATE masaüstleriyle bilinen dağıtım hangisidir?",["Linux Mint","Slackware","Red Hat Fedora","Arch Linux"],"Mint, Windows'tan gelene tanıdık gelir.","dagitim","klasik"],
+[5,"TÜBİTAK öncülüğündeki ulusal işletim sistemi projesi hangisidir?",["Pardus","Debian","Fedora","Tails"],"Pardus: Türkçe destek ve kamu uyumu.","dagitim","klasik"],
+[5,"Red Hat Enterprise kaynaklı CentOS 7 kaç yıla varan destek sunar?",["10","2","5","25"],"10 yıla varan uzun vadeli destek.","dagitim","sayisal"],
+[5,"Kurulumdan sonra kullanıcı hakları bakımından hangisi doğrudur?",["Windows'ta yönetici, Linux'ta kısıtlıdır","Windows'ta kısıtlı, Linux'ta yöneticidir","İkisinde de varsayılan olarak yöneticidir","İkisinde de varsayılan olarak misafirdir"],"Windows varsayılan yerel yönetici verir; Linux'ta değişiklik root ister.","winlin","klasik"],
+[5,"Active Directory hangi tarafın yaygın kurumsal ağ mimarisidir?",["Windows","Linux","Minix","Android"],"Linux tarafında Samba, NFS ve Apache öne çıkar.","winlin","eslestirme"],
+[5,"Slayttaki karşılaştırmaya göre hangisi Linux'un özelliği değildir?",["Kapalı kod mimarisi","SELinux desteği","Sıkı izin denetimi","Yerleşik sürücüler"],"Kapalı kod Windows'un özelliğidir.","winlin","olumsuz"],
+[5,"Yeni aldığın oyun direksiyonunun kutusunda yalnız “Windows sürücüsü” yazıyor. Linux'ta kullanmak istersen slayta göre ne yaparsın?",["Topluluk desteği ararsın","Active Directory kurarsın","Kernel'ı kaldırırsın","Swap alanını silersin"],"Özel donanımlarda Linux'ta topluluk desteği aranır.","winlin","senaryo"],
+[5,"Linux'un güvenliğini artıran, adında Linux geçen denetim katmanı ______ olarak bilinir.",["SELinux","GNU/Linux","Linux Mint","Linux 0.01"],"SELinux = Security-Enhanced Linux.","winlin","bosluk"],
+[5,"Hangi sunucu yazılımı–görev eşleştirmesi doğrudur?",["BIND – DNS","Apache – e-posta","Postfix – web","MySQL – DNS"],"Apache/Nginx web, BIND DNS, Postfix e-posta, MySQL veritabanı.","linag","eslestirme"],
+[5,"Linux'un Windows ile dosya ve yazıcı paylaşmasını sağlayan protokol hangisidir?",["Samba","AppleTalk","Sendmail","gdb"],"AppleTalk ise macOS içindir.","linag","klasik"],
+[5,"Android ne zaman kuruldu, Google onu ne zaman satın aldı?",["2003 ve 2005","2005 ve 2007","1991 ve 2003","2003 ve 2010"],"2003 Andy Rubin, 2005 Google.","linag","sayisal"],
+[5,"Bir kurumun tek bir satıcıya mahkûm kalmasına ______ denir; açık kaynak bundan kurtarır.",["vendor lock-in","dual-boot modu","high uptime","multitasking"],"Vendor lock-in = satıcı bağımlılığı.","linag","bosluk"],
+[5,"Linux'un avantajlarıyla ilgili:<br>I. Lisans ücreti yoktur.<br>II. Yıllarca yeniden başlatılmadan çalışabilir.<br>III. Yalnızca x86 işlemcilerde çalışır.<br>Yukarıdakilerden hangileri doğrudur?",["I ve II","Yalnız I","I ve III","I, II ve III"],"III yanlış: ARM, RISC ve süper bilgisayarlarda da çalışır.","linag","oncul"],
+[6,"Uzaktaki bir sunucuya SSH ile bağlandın, grafik arayüz yok. Ayar dosyasını hangisiyle düzenlersin?",["nano","Kate","KWrite","Writer"],"SSH'ta komut satırı editörü gerekir: ed, vi, nano.","editor","senaryo"],
+[6,"Hangi ikili yalnızca grafik ortam (GUI) editörlerinden oluşur?",["Kate ve KWrite","vi ve nano","ed ve Kate","nano ve KWrite"],"ed, vi, nano komut satırındadır.","editor","eslestirme"],
+[6,"Hangisi komut satırı editörlerinin özelliği değildir?",["Fareyle sürükle-bırak","Hafif ve hızlı olma","Terminalde çalışma","Kurtarma modunda kullanım"],"Sürükle-bırak GUI editörlerindedir.","editor","olumsuz"],
+[6,"Linux'ta sistem yapılandırma dosyaları genellikle hangi dizinde bulunur?",["/etc","/tmp","/home","/media"],"Slaytta yapılandırma dosyaları /etc ile örneklenir.","editor","klasik"],
+[6,"nano editörü ______ türevidir ve kullanıcı dostudur.",["pico","ed","Kate","Bash"],"vi ise ed'in gelişmiş hâlidir.","editor","bosluk"],
+[6,"nano'da dosyayı kaydetmek (WriteOut) için hangi kısayol kullanılır?",["Ctrl+O","Ctrl+X","Alt+F2","Ctrl+S"],"^O = WriteOut. ^X çıkıştır.","vinano","klasik"],
+[6,"nano'nun altında “^X” yazıyor. Ne yapman gerekir?",["Ctrl ile X'e basmak","Shift ile X'e basmak","Yalnız X'e basmak","Alt ile X'e basmak"],"^ işareti Ctrl tuşudur; ^X programdan çıkar.","vinano","senaryo"],
+[6,"“vi deneme.txt” yazdın ama böyle bir dosya yok. Ne olur?",["Bellekte yeni dosya üretilir","Hata verip hemen kapanır","Dosyayı internette arar","nano otomatik olarak açılır"],"vi dosya varsa açar, yoksa bellekte yeni üretir.","vinano","klasik"],
+[6,"Dosya yolu belirtilmezse vi ve nano ______ dizininde işlem yapar.",["ev (~)","kök (/)","/etc","/boot"],"~ işareti kullanıcının ev dizinidir.","vinano","bosluk"],
+[6,"Aşağıdaki ifadeler sırasıyla doğru (D) ya da yanlış (Y) olarak işaretlenirse hangisi elde edilir?<br>– nano, kısayolları ekranın altında listeler.<br>– vi, nano'nun sadeleştirilmiş hâlidir.<br>– Alt+F2 ile konsole yazarak terminale ulaşılır.",["D, Y, D","D, Y, Y","Y, D, Y","D, D, D"],"vi, ed'in gelişmiş hâlidir.","vinano","dy"],
+[6,"Kate adının açılımı hangisidir?",["KDE Advanced Text Editor","Kernel Access Text Editor","KDE Automatic Tool Editor","Kernel Advanced Test Engine"],"KDE Gelişmiş Metin Düzenleyici.","kate","klasik"],
+[6,"Aynı anda onlarca, megabaytlarca büyük günlük dosyasını grafik ortamda açman gerekiyor. Hangisi uygundur?",["Kate","ed","Impress","KSpread"],"Kate büyük ve çok sayıda dosyayı performans kaybı olmadan açar.","kate","senaryo"],
+[6,"Kate, Pardus ile gelen ______ temel paketinin parçasıdır.",["kdebase","koffice","phpmyadmin","cinnamon"],"Bu yüzden ayrıca kurmak gerekmez.","kate","bosluk"],
+[6,"KWrite'ı terminalden bir dosyayla açmak için hangi komut yazılır?",["kwrite deneme.txt","open kwrite deneme","apt-get kwrite","vi kwrite.txt"],"Komut adı küçük harfle kwrite'tır.","kate","klasik"],
+[6,"Hangisi KWrite için doğru değildir?",["Sesleri düzenleyebilir","Sürükle-bırakı destekler","Kodu renklendirebilir","URL ile dosya açabilir"],"KWrite metin düzenleyicidir; ses işi Audacity'nindir.","kate","olumsuz"],
+[6,"Hangi LibreOffice–Microsoft eşleştirmesi doğrudur?",["Base – Access","Calc – Word","Writer – Excel","Impress – Access"],"Writer Word, Calc Excel, Impress PowerPoint, Base Access.","ofis","eslestirme"],
+[6,"Fizik ödevine karmaşık bir denklem yerleştireceksin. LibreOffice'in hangi parçası bunun içindir?",["Math","Calc","Base","Draw"],"Calc hesap yapar, Math denklem yazar.","ofis","senaryo"],
+[6,"Akış şeması ve teknik çizim için hangi parça kullanılır?",["Draw","Impress","Writer","Base"],"Draw = çizim ve vektör.","ofis","klasik"],
+[6,"MS PowerPoint'in açık kaynaklı muadili ______ programıdır.",["Impress","Draw","Calc","Math"],"Impress = etkilemek, sunum.","ofis","bosluk"],
+[6,"LibreOffice ile ilgili:<br>I. Calc ile dinamik grafik çizilebilir.<br>II. Base ilişkisel veritabanı yönetir.<br>III. Writer bir sunum aracıdır.<br>Yukarıdakilerden hangileri doğrudur?",["I ve II","Yalnız II","I ve III","II ve III"],"III yanlış: sunum aracı Impress'tir.","ofis","oncul"],
+[6,"Hangi program–alan eşleştirmesi doğrudur?",["Scribus – sayfa düzeni","Blender – vektör çizim","GIMP – 3B modelleme","Inkscape – ses kaydı"],"GIMP piksel, Inkscape vektör, Blender 3B, Scribus sayfa düzeni.","tasarim","eslestirme"],
+[6,"Logonun hem kartvizitte hem dev tabelada bozulmadan görünmesini istiyorsun. Hangi programla çizersin?",["Inkscape","GIMP","Scribus","Hugin"],"Vektörel (SVG) çizim büyütülünce bozulmaz.","tasarim","senaryo"],
+[6,"Adobe Photoshop'un en güçlü açık kaynak alternatifi hangisidir?",["GIMP","Scribus","Blender","Kate"],"GIMP: piksel tabanlı, katman ve filtre desteği.","tasarim","klasik"],
+[6,"3ds Max ve Maya'nın yerine kullanılabilen program hangisidir?",["Blender","Inkscape","Scribus","GIMP"],"Blender: 3B modelleme, animasyon, VFX.","tasarim","klasik"],
+[6,"Inkscape, ______ tabanlı ölçeklenebilir çizimler üretir.",["SVG","AVI","WAV","TAR"],"SVG = ölçeklenebilir vektör grafik.","tasarim","bosluk"],
+[6,"Tatilde bir manzaranın yan yana 6 fotoğrafını çektin, tek geniş fotoğraf istiyorsun. Hangi program?",["Hugin","Audacity","CamStudio","Pidgin"],"Hugin ortak noktaları bulup panorama yapar.","medya","senaryo"],
+[6,"Eski kasetleri dijital ortama aktarmak için hangisi kullanılır?",["Audacity","Hugin","Scribus","InfraRecorder"],"Audacity kaset ve plakları sayısallaştırır.","medya","klasik"],
+[6,"CamStudio kayıtları standart ______ biçiminde yakalar, dönüştürücüsüyle SWF'ye çevirir.",["AVI","WAV","SVG","PDF"],"AVI video biçimidir.","medya","bosluk"],
+[6,"Audacity'nin desteklediği biçimler arasında hangisi yer almaz?",["SWF","WAV","MP3","Ogg Vorbis"],"SWF, CamStudio'nun çıktısıdır.","medya","olumsuz"],
+[6,"Multimedya programları için hangi eşleştirme doğrudur?",["CamStudio – ekran kaydı","Hugin – ses temizleme","Audacity – panorama","Hugin – ekran kaydı"],"Kulak (Audacity), göz (Hugin), ekran (CamStudio).","medya","eslestirme"],
+[6,"“sudo apt-get update” komutu ne yapar?",["Paket listesini yeniler","Programları günceller","Yeni paket kurar","Eski paketleri siler"],"update yalnız listeyi yeniler, program güncellemez.","apt","klasik"],
+[6,"phpmyadmin'i kaldıracaksın ama ayarlarını ileride yine kullanacaksın. Hangi komut uygundur?",["apt-get remove","apt-get purge","apt-get update","apt-get install"],"remove ayar dosyalarını bırakır.","apt","senaryo"],
+[6,"Bir uygulamayı tüm yapılandırma dosyalarıyla birlikte silmek için apt-get ______ kullanılır.",["purge","remove","update","install"],"purge lekeyi de temizler.","apt","bosluk"],
+[6,"Sunucularda paketlerin terminalden yönetilmesinin nedeni slayta göre nedir?",["Grafik arayüz bulunmaması","İnternet erişiminin olmaması","Depoların ücretli olması","Root hesabının kapalı olması"],"Sunucuda GUI yok, Yazılım Merkezi de yok.","apt","klasik"],
+[6,"Aşağıdaki ifadeler sırasıyla doğru (D) ya da yanlış (Y) olarak işaretlenirse hangisi elde edilir?<br>– Yazılım Merkezi, programları doğrulanmış depolardan kurar.<br>– APT, Advanced Package Tool demektir.<br>– install komutu yalnızca paket listesini yeniler.",["D, D, Y","Y, D, D","Y, Y, D","D, Y, D"],"Listeyi yenileyen update komutudur.","apt","dy"],
+[6,"Linux'taki ClamAV'ın Windows sürümü hangisidir?",["ClamWin","WinZip","Bullzip","KWrite"],"Adında Win geçiyor.","yardimci","klasik"],
+[6,"Yazdırma menüsü olan ama PDF kaydetmeyen eski bir programdan PDF almak istiyorsun. Hangisini kurarsın?",["PDFCreator","7-Zip","ClamWin","InfraRecorder"],"PDFCreator sanal yazıcıdır; yazdırabilen her programdan PDF alır.","yardimci","senaryo"],
+[6,"Yardımcı araçlar için hangi eşleştirme doğrudur?",["InfraRecorder – disk yazma","7-Zip – virüs ve spyware tarama","ClamWin – dosya arşivleme","Bullzip – canlı ses kaydı"],"Recorder = CD/DVD kaydedici.","yardimci","eslestirme"],
+[6,"Standart zip'ten çok daha yüksek sıkıştırma sağlayan 7-Zip biçimi ______ olarak adlandırılır.",["7z","TAR","GZIP","BZIP2"],"7-Zip'in kendi biçimi 7z'dir.","yardimci","bosluk"],
+[6,"Hangisi ClamWin'in özelliklerinden biri değildir?",["Çift katmanlı DVD yazma","Zamanlanmış tarama yapma","E-posta eklerini tarama","Spyware tanıma"],"Dual layer DVD InfraRecorder'ındır.","yardimci","olumsuz"],
+[6,"Büyük bir dosyayı sunucuya yüklerken internet koptu. Bağlantı gelince baştan başlamadan sürdüren program hangisidir?",["FileZilla","Thunderbird","Pidgin","Scribus"],"FileZilla kaldığı yerden devam eder.","iletisim","senaryo"],
+[6,"Mozilla'nın geliştirdiği e-posta istemcisi hangisidir?",["Thunderbird","Pidgin IM","FileZilla","InfraRecorder"],"Firefox'un yapımcısı Mozilla.","iletisim","klasik"],
+[6,"Hangi program–görev eşleştirmesi doğrudur?",["Pidgin – mesajlaşma","FileZilla – e-posta","Thunderbird – FTP","Pidgin – dosya aktarımı"],"Pidgin çoklu protokol mesajlaşmadır.","iletisim","eslestirme"],
+[6,"FileZilla hangi protokolü desteklemez?",["IRC","FTP","SFTP","FTPS"],"IRC bir sohbet protokolüdür; Pidgin destekler.","iletisim","olumsuz"],
+[6,"Pidgin, XMPP, IRC ve ICQ gibi birçok ______ aynı anda çalıştırabilir.",["protokolü","dosya sistemini","çekirdeği","lisansı"],"Çoklu protokol mesajlaşma.","iletisim","bosluk"],
+[7,"Kullanıcıya düz bir karakter dizisi gibi görünen dosyanın fiziksel sektör ve blok adreslerine eşlenmesine ne denir?",["Mantıksal–fiziksel haritalama","Bellekler arası veri iletimi","Bütünlük ve veri kurtarma","Erişim kontrol listesi"],"Kütüphaneci adı rafa çevirir: haritalama.","dosyayon","klasik"],
+[7,"ACL ile yetkilendirme dosya yönetiminin hangi görevine girer?",["Koruma ve kurtarma","Fiziksel haritalama","Önbellekleme ve iletim","Sayfalama transferi"],"3. görev: bütünlük, koruma ve kurtarma.","dosyayon","eslestirme"],
+[7,"Hangisi dosya yönetiminin üç görevinden biri değildir?",["CPU zamanlaması","Fiziksel haritalama","Bellekler arası iletim","Koruma ve kurtarma"],"CPU zamanlaması işlem yönetimidir.","dosyayon","olumsuz"],
+[7,"Sık açtığın bir dosya ikinci seferde çok daha hızlı açılıyor, çünkü RAM'de tutulmuş. Bu hangi görevin sonucudur?",["Bellekler arası veri iletimi","Mantıksal–fiziksel haritalama","Bütünlük ve kurtarma","Eş zamanlı paylaşım"],"Önbellekleme, RAM–disk arasındaki iletim görevindedir.","dosyayon","senaryo"],
+[7,"Dosya yönetimi, RAM ile ikincil depolama arasında veri akışını, önbelleklemeyi ve ______ yönetir.",["sayfalamayı","derlemeyi","yazdırmayı","isimlendirmeyi"],"Slaytta “sayfalama transferleri” geçer.","dosyayon","bosluk"],
+[7,"Bir HDD sektörünün boyutu kaç bayttır?",["512","128","1024","4096"],"Sektör: 512 bayt, adreslenebilir en küçük alan.","hdd","sayisal"],
+[7,"Kafanın bir izden diğerine gitme süresine ne denir?",["Seek time","Uptime","Refresh time","Boot time"],"Erişim süresi = seek time + bekleme.","hdd","klasik"],
+[7,"HDD birimlerinin küçükten büyüğe sırası hangisidir?",["Sektör → küme → plaka","Küme → sektör → plaka","Plaka → küme → sektör","Sektör → plaka → küme"],"Sektörler kümeyi oluşturur, hepsi plakanın üzerindedir.","hdd","siralama"],
+[7,"Bilgisayar açıkken masaya sertçe çarptın. HDD'nin kapalıyken daha dayanıklı olmasını hangi değerler gösterir?",["Açık 55g, kapalı 350g","Açık 350g, kapalı 55g","Açık 1500g, kapalı 55g","Açık 55g, kapalı 55g"],"Çalışırken kafa plakanın üstünde olduğu için daha hassastır.","hdd","senaryo"],
+[7,"Hangi tanım kümeye (cluster) aittir?",["OS'nin ayırdığı sektör grubu","Eş merkezli dairesel kanal","Okuma yazma yapan mekanik kol","Üst üste dizili manyetik disk"],"İz: kanal, kafa: kol, plaka: disk.","hdd","eslestirme"],
+[7,"SSD'de silinebilen en küçük birim hangisidir?",["Block","Page","Sektör","Plane"],"Yazma page, silme block.","ssd","klasik"],
+[7,"512 KB'lık bir block kaç page'den oluşur?",["128","64","512","1024"],"4 KB × 128 = 512 KB.","ssd","sayisal"],
+[7,"SSD birimlerinin küçükten büyüğe sırası hangisidir?",["Page → block → plane","Block → page → plane","Plane → block → page","Page → plane → block"],"4 KB → 512 KB → 512 MB.","ssd","siralama"],
+[7,"SLC ve MLC için hangisi doğrudur?",["SLC hız ve ömür, MLC kapasite","SLC kapasite, MLC hız ve ömür","İkisi de yalnızca kapasite","İkisi de yalnızca dayanıklılık"],"SLC hücrede daha az veri tutar, daha hızlı ve uzun ömürlüdür.","ssd","eslestirme"],
+[7,"Aşağıdaki ifadeler sırasıyla doğru (D) ya da yanlış (Y) olarak işaretlenirse hangisi elde edilir?<br>– Page 4 KB'dır.<br>– Tek bir page ayrı olarak silinebilir.<br>– Veri yalnızca önceden silinmiş boş page'e yazılır.",["D, Y, D","Y, D, Y","D, D, D","D, Y, Y"],"Silme block düzeyindedir, kısmi silme yapılamaz.","ssd","dy"],
+[7,"Dolu alanın üzerine doğrudan yeni veri yazılamayan birim hangisidir?",["SSD","HDD","Disket","Manyetik plaka"],"SSD'de önce blok silinir.","hddssd","klasik"],
+[7,"Yanlışlıkla bir dosyayı kalıcı sildin ama kurtarma programı onu geri getirdi. Bu nasıl mümkün oldu?",["Yalnızca dizin kaydı silinmişti","Dosya swap alanına taşınmıştı","Dosya buluta kopyalanmıştı","Veri RAM'de saklanıyordu"],"HDD'de de SSD'de de silme önce yalnız kaydı siler.","hddssd","senaryo"],
+[7,"Gecikme düzeyleri hangisinde doğru verilmiştir?",["HDD ms, SSD µs","HDD µs, SSD ms","İkisi de ms","İkisi de µs"],"HDD mekanik, SSD elektroniktir.","hddssd","eslestirme"],
+[7,"Slayta göre SSD'nin darbe direnci kaçtır?",["1500g","55g","350g","512g"],"HDD çalışırken 55g, SSD 1500g.","hddssd","sayisal"],
+[7,"HDD ve SSD ile ilgili:<br>I. HDD boş sektöre yazar.<br>II. SSD boş page'e yazar.<br>III. Dosya silinince ikisinde de veri fiziksel olarak hemen yok olur.<br>Yukarıdakilerden hangileri doğrudur?",["I ve II","Yalnız I","II ve III","I, II ve III"],"III yanlış: yalnız dizin kaydı silinir.","hddssd","oncul"],
+[7,"5 GB'lık filmi USB belleğe atamıyorsun, oysa bellekte 20 GB boş yer var. En olası neden nedir?",["Bellek FAT32 ile biçimlendirilmiş","Bellek NTFS ile biçimlendirilmiş","Filmin adı 255 karakterden kısa","Belleğin kök dizini boş kalmış"],"FAT32'de tek dosya en fazla 4 GB.","fat","senaryo"],
+[7,"FAT16'da disk bölümü en fazla ne kadar olabilir?",["2 GB","4 GB","2 TB","32 KB"],"2 GB bölüm FAT16, 4 GB dosya ve 2 TB bölüm FAT32.","fat","sayisal"],
+[7,"Küçük bir dosyanın 32 KB'lık kümeyi tek başına kaplamasıyla oluşan israfa ne denir?",["Slack space","Swap space","Journaling","Extents"],"Slack space = küme içinde boş kalan alan.","fat","klasik"],
+[7,"FAT16'nın kök dizininde en fazla kaç dosya ve klasör olabilir?",["512","255","4096","65.525"],"65.525 küme sayısı sınırıdır, 512 kök dizin sınırı.","fat","sayisal"],
+[7,"Hangisi FAT32'nin getirdiği yenilik değildir?",["Dosya şifreleme","Sınırsız kök dizin","4 KB'lık kümeler","2 TB'lık bölüm"],"Şifreleme (EFS) NTFS'tedir.","fat","olumsuz"],
+[7,"NTFS'te bütün dosyaların konum ve öznitelik bilgisi nerede tutulur?",["MFT","Inode","Swap","Journal"],"Master File Table = merkezî tablo.","ntfs","klasik"],
+[7,"Hangi NTFS eşleştirmesi doğrudur?",["EFS – şifreleme","ACL – sıkıştırma","MFT – şifreleme","EFS – izin listesi"],"MFT tablo, ACL izin, EFS şifreleme.","ntfs","eslestirme"],
+[7,"Ortak bilgisayarda bir klasörü yalnız Ayşe değiştirebilsin, Burak yalnız okuyabilsin istiyorsun. NTFS'in hangi özelliği?",["ACL","MFT","EFS","Unicode"],"ACL: kullanıcı bazında okuma, yazma, çalıştırma izni.","ntfs","senaryo"],
+[7,"NTFS'te dosya adı en fazla kaç karakter olabilir?",["255","8","64","512"],"255 karakter, Unicode.","ntfs","sayisal"],
+[7,"EFS kısaltması ______ File System sözcüklerinden gelir.",["Encrypting","Extended","External","Efficient"],"Encrypting = şifreleyen.","ntfs","bosluk"],
+[7,"Hangisi inode içinde bulunmaz?",["Dosyanın adı","Dosyanın boyutu","Dosyanın sahibi","Dosyanın izinleri"],"Linux dosyayı adından değil inode numarasından tanır.","ext","olumsuz"],
+[7,"EXT3 ile gelen, elektrik kesintisinde tutarlılığı koruyan mekanizma hangisidir?",["Journaling","Extents","Slack space","Checksum"],"Journaling = günlükleme.","ext","klasik"],
+[7,"EXT ailesi için hangi eşleştirme doğrudur?",["EXT4 – extents","EXT2 – journaling","EXT3 – extents","EXT4 – MFT"],"EXT3 journaling, EXT4 extents, MFT NTFS.","ext","eslestirme"],
+[7,"EXT4 en fazla ne kadarlık tek dosya ve bölüm destekler?",["16 TB dosya, 1 EB bölüm","2 GB dosya, 4 TB bölüm","4 GB dosya, 2 TB bölüm","16 EB dosya, 256 ZB bölüm"],"İkinci şık EXT2, üçüncü FAT32, dördüncü ReFS.","ext","sayisal"],
+[7,"Bir dosyanın adını değiştirdin, Linux onu yine aynı dosya olarak tanıyor. Neden?",["Inode numarası değişmedi","Journal kaydı silinmedi","MFT yeniden yazılmadı","Swap alanı boşalmadı"],"Öğrenci numarası gibi: ad değişse de numara aynı kalır.","ext","senaryo"],
+[7,"ReFS'teki “Resilient” sözcüğü ne anlama gelir?",["Dirençli","Hızlı","Taşınabilir","Şifreli"],"Resilient File System = dirençli dosya sistemi.","refs","klasik"],
+[7,"Veri merkezinde bir disk bloğu bozuldu, sistem yalnız o bölümü kapatıp çalışmaya devam etti. Hangi dosya sistemi?",["ReFS","FAT32","ExFAT","EXT2"],"Zero-downtime: yalnız hasarlı bölüm izole edilir.","refs","senaryo"],
+[7,"ReFS, metaveri bütünlüğünü ______ ile doğrular ve bozulmaları otomatik onarır.",["checksum","cluster","broadcast","spooling"],"Checksum = sağlama toplamı.","refs","bosluk"],
+[7,"ReFS en fazla ne büyüklükte bölümü destekler?",["256 ZB","64 ZB","1 EB","2 TB"],"64 ZB ExFAT, 1 EB EXT4, 2 TB FAT32.","refs","sayisal"],
+[7,"Aşağıdaki ifadeler sırasıyla doğru (D) ya da yanlış (Y) olarak işaretlenirse hangisi elde edilir?<br>– ReFS kurumsal veri merkezleri için tasarlanmıştır.<br>– ReFS bozulmaları yalnızca elle onarır.<br>– ReFS, Storage Spaces ile uyumludur.",["D, Y, D","Y, Y, D","D, D, Y","Y, D, D"],"Onarım arka planda otomatik yapılır.","refs","dy"],
+[7,"Slayttaki tabloya göre Windows hangi ikiliden açılabilir (boot)?",["FAT32 ve NTFS","NTFS ve ReFS","ExFAT ve FAT32","EXT4 ve NTFS"],"ReFS veri sürücüsü, ExFAT depolama, EXT4 Linux içindir.","fskarsi","klasik"],
+[7,"Erişim izni (ACL gibi) sunmayan ikili hangisidir?",["FAT32 ve ExFAT","NTFS ve ReFS","EXT4 ve NTFS","ReFS ve FAT32"],"Adında FAT geçen ikisinde izin yok.","fskarsi","klasik"],
+[7,"POSIX izinleri hangi dosya sisteminde bulunur?",["EXT4","NTFS","FAT32","ExFAT"],"EXT4: POSIX izinleri ve ACL.","fskarsi","eslestirme"],
+[7,"Boyut birimlerinin küçükten büyüğe sırası hangisidir?",["TB → PB → EB → ZB","TB → EB → PB → ZB","PB → TB → ZB → EB","ZB → EB → PB → TB"],"Tera, peta, exa, zetta.","fskarsi","siralama"],
+[7,"Yalnız dosya taşımak için kullanacağın büyük bir USB bellekte 10 GB'lık videolar olacak. Tabloya göre en uygunu hangisi?",["ExFAT","FAT32","FAT16","ReFS"],"ExFAT taşınabilir bellek içindir ve 4 GB sınırı yoktur.","fskarsi","senaryo"],
+[8,"Hangisi DHCP'nin istemciye verdiği dört parametreden biri değildir?",["MAC adresi","IP adresi","Alt ağ maskesi","Varsayılan ağ geçidi"],"MAC adresi cihazda zaten vardır; dördüncü parametre DNS adresidir.","dhcp","olumsuz"],
+[8,"250 makineli bir ağda DHCP olmasaydı kaç parametre elle girilirdi?",["1000","250","500","80"],"Makine başına 4 parametre: 250 × 4.","dhcp","sayisal"],
+[8,"Kafede Wi-Fi'a bağlandın, hiçbir ayar yapmadan internete girdin. IP adresini sana kim verdi?",["DHCP sunucusu","DNS sunucusu","Web sunucusu","Veritabanı sunucusu"],"DHCP her yeni ağda ayarları otomatik verir.","dhcp","senaryo"],
+[8,"İstemcilerin internete ve dış ağlara çıkarken kullandığı yönlendirici adresi hangisidir?",["Varsayılan ağ geçidi","Alt ağ maskesi","Birincil DNS adresi","Fiziksel MAC adresi"],"Gateway = çıkış kapısı.","dhcp","klasik"],
+[8,"DHCP ile ilgili:<br>I. IP çakışmalarını önler.<br>II. Disksiz iş istasyonları açılışta ilk IP bilgisini ondan alır.<br>III. Alan adlarını IP adresine çevirir.<br>Yukarıdakilerden hangileri doğrudur?",["I ve II","Yalnız I","I ve III","I, II ve III"],"III DNS'in işidir.","dhcp","oncul"],
+[8,"DHCP kiralama sürecinin doğru sırası hangisidir?",["Discover → Offer → Request → ACK","Offer → Discover → Request → ACK","Discover → Request → Offer → ACK","Request → Offer → Discover → ACK"],"DORA: ev ararım, teklif gelir, tutarım, onaylanır.","dora","siralama"],
+[8,"İstemcinin gelen teklifi seçtiğini bildirdiği mesaj hangisidir?",["Request","Offer","Discover","ACK"],"Request = “tutuyorum”.","dora","klasik"],
+[8,"Hangi iki mesajı DHCP sunucusu gönderir?",["Offer ve ACK","Discover ve Offer","Request ve ACK","Discover ve Request"],"D ve R istemciden, O ve A sunucudan.","dora","eslestirme"],
+[8,"Slayta göre DORA'nın dört adımında kullanılan iletişim türü nedir?",["Broadcast","Unicast","Multicast","Anycast"],"Dört adım da yayın ile yapılır.","dora","klasik"],
+[8,"İstemci Discover mesajına kendini tanıtmak için ______ adresini ekler.",["MAC","DNS","web","e-posta"],"Henüz IP'si yoktur, fiziksel MAC adresini kullanır.","dora","bosluk"],
+[8,"Tek bir IP adresine birçok alan adı atanmasına ne denir?",["Sanal ev sahipliği","Özyineli çözümleme","Bölge transferi","Ters çözümleme"],"Virtual hosting.","dns","klasik"],
+[8,"Danışmaya “X bölümü nerede?” diye sordun. Görevli “bekle, gidip öğreneyim” dedi ve cevabı getirdi. Bu hangi çözümlemeye benzer?",["Özyineli (recursive)","Özyineli olmayan (iterative)","Ters DNS çözümlemesi","Bölge transferi"],"Iterative olsaydı “şu masaya sor” derdi.","dns","senaryo"],
+[8,"Hangi uzantı–anlam eşleştirmesi doğrudur?",[".mil – askerî",".org – ticari",".gov – eğitim",".net – vakıf"],".com ticari, .edu eğitim, .org vakıf/STK, .gov devlet, .net omurga.","dns","eslestirme"],
+[8,"IPv4 ve IPv6 adresleri kaç bittir?",["32 ve 128","64 ve 128","32 ve 64","128 ve 256"],"IPv4 32 bit, IPv6 128 bit.","dns","sayisal"],
+[8,"marine.ulakbim.gov.tr adresinde tekil sunucuyu gösteren kısım hangisidir?",["marine","ulakbim","gov","tr"],"Sağdan sola: ülke, devlet, kurum, makine.","dns","klasik"],
+[8,"Kayıtların elle tek tek girildiği DNS sunucusu hangisidir?",["Birincil","İkincil","Caching-only","Özyineli"],"İkincil sunucu birincilden kopyalar.","dnssunucu","klasik"],
+[8,"E-posta sunucusunu gösteren DNS kaydı hangisidir?",["MX","A","NS","PTR"],"MX = Mail Exchanger.","dnssunucu","eslestirme"],
+[8,"Sunucunun kendi zone dosyası yok; soruyu başkasına iletiyor, gelen cevabı aklında tutup aynı soruya hemen cevap veriyor. Bu hangisidir?",["Caching-only","Birincil (primary)","İkincil (secondary)","Kök sunucu"],"Yalnızca depolayan sunucu önbelleğe alır.","dnssunucu","senaryo"],
+[8,"195.142.78.98 adresinin ters DNS yazımı hangisidir?",["98.78.142.195.in-addr.arpa","195.142.78.98.in-addr.arpa","98.78.142.195.dns.arpa","arpa.195.142.78.98.in-addr"],"Oktetler ters çevrilir, sona in-addr.arpa eklenir.","dnssunucu","klasik"],
+[8,"Bölge transferini korumak için hangi port güvenlik duvarında sınırlandırılır?",["TCP 53","TCP 80","UDP 25","TCP 443"],"DNS bölge transferi TCP 53'ü kullanır.","dnssunucu","sayisal"],
+[8,"Banka kendi satın aldığı sunucuyu veri merkezine koyuyor; yalnız elektrik, soğutma ve hat kiralıyor. Bu hangi barındırmadır?",["Co-location","Dedicated server","Shared hosting","VPS"],"Donanım müşterinin: co-location (kendi karavanın).","hosting","senaryo"],
+[8,"Sanallaştırmayla bölünmüş sunucuda tam root yetkisi veren tür hangisidir?",["VPS / VDS","Shared","Co-location","Statik hosting"],"Bina ortak ama kapının anahtarı sende.","hosting","klasik"],
+[8,"Hosting türleri için hangi eşleştirme doğrudur?",["Shared – ortak kaynak","Dedicated – ortak kaynak","Shared – root yetkisi","VPS – donanım senin"],"Shared'da yüzlerce site aynı işlemciyi ve belleği paylaşır.","hosting","eslestirme"],
+[8,"Hangisi paylaşımlı hosting için doğru değildir?",["Yönetici yetkisi verir","Düşük bütçeye uygundur","Kaynaklar ortaktır","Komşu siteden etkilenir"],"Shared'da sunucu yönetici yetkisi yoktur.","hosting","olumsuz"],
+[8,"Dedicated sunucuda bakımın sağlayıcıya ait olduğu modele ______ denir.",["managed","shared","cached","static"],"Managed = yönetilen.","hosting","bosluk"],
+[8,"Hatların yavaştan hızlıya sırası hangisidir?",["T1 → T3 → OC3","T3 → T1 → OC3","OC3 → T3 → T1","T1 → OC3 → T3"],"1,544 → 43 → 155 Mbps.","hat","siralama"],
+[8,"OC3 hattının hızı kaçtır?",["155 Mbps","43 Mbps","1,544 Mbps","28,8 Kbps"],"43 T3, 1,544 T1.","hat","sayisal"],
+[8,"Site ASP.NET ve MsSQL ile yazılmış. Hangi sunucu platformu gerekir?",["Windows Server","Linux sunucu","Android sunucu","Fark etmez"],"Microsoft teknolojileri Windows Server ister.","hat","senaryo"],
+[8,"Kesinti yaşanmaması için hat doluluğu yüzde kaçın altında tutulmalıdır?",["50","10","75","95"],"%50 doluluk kuralı.","hat","sayisal"],
+[8,"Yalnızca statik HTML barındırılacaksa platform seçimi için hangisi doğrudur?",["Belirgin performans farkı olmaz","Linux zorunlu olarak seçilir","Windows zorunlu olarak seçilir","Hiçbirinde çalıştırılamaz"],"Statik dosyada iki platform arasında belirgin fark yoktur.","hat","klasik"],
+[8,"Evden çalışırken internet üzerinden şirket ağına şifreli bağlanıyor, sanki ofisteymiş gibi dosyalara ulaşıyorsun. Bu nedir?",["VPN","NAT","DHCP","Dial-up"],"Şifreli tünel = VPN.","vpn","senaryo"],
+[8,"Evdeki 5 cihazın tek bir genel IP ile internete çıkmasını sağlayan hangisidir?",["NAT","VPN","DNS","FTP"],"NAT adresleri çevirir ve gizler.","vpn","klasik"],
+[8,"Modem havuzu ve telefon hattı hangi erişim türüne aittir?",["Dial-up","VPN tüneli","NAT çevirisi","DHCP"],"Çevirmeli erişim.","vpn","eslestirme"],
+[8,"192.168.x.x biçimindeki adresler ______ ağda kullanılan adreslerdir.",["özel (yerel)","genel (küresel)","askerî (.mil)","kök (root)"],"NAT bu özel adresleri genel adrese çevirir.","vpn","bosluk"],
+[8,"Aşağıdaki ifadeler sırasıyla doğru (D) ya da yanlış (Y) olarak işaretlenirse hangisi elde edilir?<br>– VPN şifreli tünelleme kullanır.<br>– NAT, yerel adresleri dışarıya açıkça gösterir.<br>– VPN istemcisi yerel ağdaki adresleri çözebilir.",["D, Y, D","D, D, D","D, Y, Y","Y, D, Y"],"NAT yerel adresleri maskeler.","vpn","dy"],
+[8,"Slayta göre günlük hayattaki en yalın veritabanı örneği hangisidir?",["Telefondaki kişi rehberi","Duvardaki kâğıt takvim","Bilgisayardaki yarış oyunu","Yazıcıdaki boş kâğıtlar"],"Birbiriyle ilişkili düzenli bilgiler.","vtys","klasik"],
+[8,"Hangi ikili açık kaynaklı veritabanıdır?",["MySQL ve PostgreSQL","Oracle ve IBM DB2","Access ve SQL Server","Sybase ve Informix"],"Oracle ve DB2 bankacılıkta, Access ve SQL Server Windows'ta yaygın.","vtys","eslestirme"],
+[8,"Uygulamalar veritabanı sunucusuna ______ sorgusu gönderir.",["SQL","HTML","DNS","MAC"],"İstemci sorar, sunucu sonucu döndürür.","vtys","bosluk"],
+[8,"Yüksek işlem hacimli büyük bir banka için slaytta öne çıkan veritabanı ikilisi hangisidir?",["Oracle ve IBM DB2","Access ve MySQL","Interbase ve Access","PostgreSQL ve Access"],"Bankacılık ve telekom: Oracle, DB2.","vtys","senaryo"],
+[8,"Hangisi veritabanı sunucusunun görevi değildir?",["İstemciye IP dağıtmak","Eş zamanlı sorguları işlemek","Veri bütünlüğünü korumak","Yedekleme sağlamak"],"IP dağıtmak DHCP'nin işidir.","vtys","olumsuz"],
+[8,"Kullanıcı bilgisayarını açıp bir siteye girene kadar servisler hangi sırayla çalışır?",["DHCP → DNS → Web → Veritabanı","DNS → DHCP → Veritabanı → Web","Web → DNS → DHCP → Veritabanı","DHCP → Web → DNS → Veritabanı"],"Önce adres, sonra isim çözme, sayfa, veri.","butun","siralama"],
+[8,"İnternetin var, IP ile siteye girebiliyorsun ama adını yazınca açılmıyor. Hangi servis bozuk?",["DNS","DHCP","NAT","VTYS"],"İsim IP'ye çevrilemiyor.","butun","senaryo"],
+[8,"Web sunucusunun arka planda SQL sorgusu gönderdiği yer neresidir?",["Veritabanı sunucusu","Birincil DNS sunucusu","DHCP sunucusu","Uzaktaki VPN istemcisi"],"Kalıcı veriler VTYS'de durur.","butun","klasik"],
+[8,"Hangi servis–görev eşleştirmesi doğrudur?",["DHCP – adresleme","DNS – kalıcı depolama","VPN – isim çözme","Web – adresleme"],"DHCP adres, DNS isim, web yayın, VTYS depolama, VPN uzaktan erişim.","butun","eslestirme"],
+[8,"Dış ağdaki çalışanların şirket servislerine yerelmiş gibi ulaşmasını ______ sağlar.",["VPN/NAT","DHCP/DORA","HTML/PHP","T1/T3"],"Uzak ve güvenli erişim.","butun","bosluk"],
+[9,"Hangisi slaytta mobil OS'nin öncelikli tasarım kriterleri arasında sayılmaz?",["Geniş disk alanı","Uzun pil ömrü","Kısıtlı bellek (RAM)","Düşük ısı bütçesi"],"Öncelikler: pil, RAM, termal bütçe, kablosuz ağ.","mobtanim","olumsuz"],
+[9,"Hangi ikili açık kaynaklı mobil platformdur?",["Android ve MeeGo","iOS ve BlackBerry","Android ve iOS","Windows Phone ve MeeGo"],"iOS, BlackBerry ve Windows Phone kapalıdır.","mobtanim","eslestirme"],
+[9,"Telefonun ısınınca ekran parlaklığını ve hızını kendisi düşürüyor. Bu, mobil OS'nin hangi kısıtıyla ilgilidir?",["Termal bütçe","Kapalı ekosistem","Dosya sistemi","Lisans modeli"],"Düşük termal bütçe = ısı sınırı.","mobtanim","senaryo"],
+[9,"Kapalı ekosistemler sıkı denetim ve ______ sunarken açık olanlar esneklik sağlar.",["stabilite","kaynak kodu","çoklu dağıtım","ücretsiz lisans"],"Kapalı model: denetim ve kararlılık.","mobtanim","bosluk"],
+[9,"Aşağıdaki ifadeler sırasıyla doğru (D) ya da yanlış (Y) olarak işaretlenirse hangisi elde edilir?<br>– PDA'lar da mobil OS kullanan cihazlardandır.<br>– Mobil OS'de pil ömrü önemsizdir.<br>– iOS kapalı bir ekosistemdir.",["D, Y, D","D, D, Y","Y, D, D","Y, Y, D"],"Pil ömrü en önemli kriterlerdendir.","mobtanim","dy"],
+[9,"Mobil çağların doğru sırası hangisidir?",["Öncü → Kurumsal → Dokunmatik → Konsolidasyon","Kurumsal → Öncü → Dokunmatik → Konsolidasyon","Öncü → Dokunmatik → Kurumsal → Konsolidasyon","Dokunmatik → Öncü → Konsolidasyon → Kurumsal"],"Nokia → BlackBerry → iPhone → bugünkü ikili.","mobtarih","siralama"],
+[9,"Parmak etkileşimini yaygınlaştıran iPhone hangi yıl çıktı?",["2007","1996","2003","2010"],"Dokunmatik devrim 2007'de başladı.","mobtarih","sayisal"],
+[9,"İş dünyasında e-posta standardı olan platform hangisidir?",["BlackBerry","Symbian OS","Palm OS","Samsung BADA"],"Kurumsal çağın yıldızı RIM BlackBerry.","mobtarih","eslestirme"],
+[9,"Android SDK'yı Google, Open ______ Alliance ile birlikte duyurdu.",["Handset","Hardware","Hosting","Hybrid"],"OHA = Open Handset Alliance.","mobtarih","bosluk"],
+[9,"2010 sonrası konsolidasyon çağında pazar hangi ikiliye kaldı?",["Android ve iOS","Symbian ve iOS","Android ve BADA","iOS ve BlackBerry"],"Windows Phone, BADA ve MeeGo çekildi.","mobtarih","klasik"],
+[9,"Android katmanlarının alttan üste sırası hangisidir?",["Çekirdek → kütüphaneler → ART → çatı → uygulamalar","Çekirdek → ART → çatı → kütüphaneler → uygulamalar","Uygulamalar → çatı → çekirdek → ART → kütüphaneler","Kütüphaneler → çekirdek → çatı → ART → uygulamalar"],"Tiyatro: temel, depo, sahne ekibi, yönetmen, oyuncular.","android","siralama"],
+[9,"Android 5.0 ile Dalvik'in yerini alan çalışma zamanı hangisidir?",["ART","CLR","Vulkan","Gradle"],"Android Runtime.","android","klasik"],
+[9,"SQLite ve WebKit Android'in hangi katmanındadır?",["Yerel kütüphaneler","Uygulama çatısı","Linux çekirdeği","Android Runtime"],"2. katman, C/C++ kütüphaneleri.","android","eslestirme"],
+[9,"Uygulaman bildirim göstermek için hazır bir yöneticiyi API ile çağırıyor. Bu yönetici hangi katmandadır?",["Uygulama çatısı","Linux çekirdeği","Yerel kütüphaneler","Uygulama katmanı"],"Aktivite, pencere ve bildirim yöneticileri framework'tedir.","android","senaryo"],
+[9,"ART, uygulamaları ______ derleyerek (AOT) daha verimli çalıştırır.",["önceden","çalışırken","elle","yarım"],"AOT = ahead of time.","android","bosluk"],
+[9,"Vulkan API hangi Android sürümüyle gelmiştir?",["7.0","5.0","6.0","4.0"],"5 ART, 6 izinler, 7 Vulkan.","androidarac","eslestirme"],
+[9,"Uygulama ilk kez fotoğraf çekerken “kameraya izin ver” diye soruyor. Bu özellik hangi sürümle geldi?",["Android 6.0","Android 4.0","Android 5.0","Android 7.0"],"Marshmallow: çalışma anında izin.","androidarac","senaryo"],
+[9,"Android projelerinde derleme ve bağımlılık yönetimi için kullanılan araç hangisidir?",["Gradle","Vulkan","SQLite","Eclipse"],"Gradle ve Maven derleme sistemidir.","androidarac","klasik"],
+[9,"Hibrit mobil projeler için slaytta verilen araç hangisidir?",["Apache Cordova","Apache Maven","Android Studio","Google VPN"],"Cordova = hibrit.","androidarac","klasik"],
+[9,"Modern Android ile ilgili:<br>I. Parmak izi desteği Android 6.0 ile geldi.<br>II. Vulkan işlemci yükünü artırır.<br>III. Bölünmüş ekranda iki uygulama aynı anda aktif olabilir.<br>Yukarıdakilerden hangileri doğrudur?",["I ve III","Yalnız I","I ve II","II ve III"],"II yanlış: Vulkan düşük CPU yükü sağlar.","androidarac","oncul"],
+[9,"iOS katmanlarının üstten alta sırası hangisidir?",["Cocoa Touch → Media → Core Services → Core OS","Core OS → Media → Cocoa Touch → Core Services","Media → Cocoa Touch → Core OS → Core Services","Cocoa Touch → Core Services → Media → Core OS"],"Yüzey, balıklar, akıntı, taban.","ios","siralama"],
+[9,"UIKit ve dokunma jestleri hangi iOS katmanındadır?",["Cocoa Touch","Media","Core Services","Core OS"],"Dokunma = Touch.","ios","eslestirme"],
+[9,"Harita uygulaması konumunu buluyor. Core Location hangi katmandadır?",["Core Services","Core OS (çekirdek)","Media Layer","Cocoa Touch"],"Konum, dosya, SQLite, ağ soketleri: Core Services.","ios","senaryo"],
+[9,"Çoklu görev (multitasking) hangi iOS sürümüyle geldi?",["4.0","1.0","7.0","10.0"],"iOS 4.0 ile multitasking.","ios","sayisal"],
+[9,"Slaytlara göre Android ve iOS sırasıyla kaç katmanlıdır?",["5 ve 4","4 ve 5","5 ve 5","4 ve 6"],"Android 5, iOS 4.","ios","sayisal"],
+[9,"Hangi platform–dil eşleştirmesi doğrudur?",["iOS – Swift","Android – C#","Symbian – Kotlin","Windows Phone – Swift"],"Android Java/Kotlin, Windows Phone C#, Symbian C++.","mobmatris","eslestirme"],
+[9,"iPhone uygulaması yazmak istiyorsun ama yalnız Windows bilgisayarın var. Slayta göre engel nedir?",["Xcode Mac OS ister","Swift ücretli bir dildir","Android Studio gerekir","Visual Studio kapalıdır"],"Xcode için Mac OS zorunludur.","mobmatris","senaryo"],
+[9,"Uygulamaları doğrudan yerel kod olarak çalıştıran ikili hangisidir?",["iOS ve Symbian","Android ve iOS","Windows Phone ve Android","Symbian ve Android"],"Android ART, Windows Phone CLR kullanır.","mobmatris","klasik"],
+[9,"Slayta göre Android'in pazar payı yaklaşık kaçtır?",["%70+","%28+","%50+","%95+"],"iOS %28+.","mobmatris","sayisal"],
+[9,"Windows Phone için geliştirme ortamı hangisidir?",["Visual Studio","Xcode","Carbide.c++","Android Studio"],"C#/.NET için Visual Studio.","mobmatris","eslestirme"],
+[9,"MeeGo hangi iki platformun birleşmesiyle doğdu?",["Moblin ve Maemo","BADA ve Symbian","Palm OS ve Maemo","Moblin ve Symbian"],"Intel Moblin + Nokia Maemo.","mobmiras","eslestirme"],
+[9,"Samsung'un gelişmiş sensör API'leriyle öne çıkan platformu hangisidir?",["BADA","MeeGo","Symbian","Palm OS"],"BADA: hareket, yüz algılama, ışık, yakınlık.","mobmiras","klasik"],
+[9,"Slayta göre Windows Phone'un gerilemesinin nedeni nedir?",["Uygulama ekosistemi zenginleşemedi","Office programlarını desteklemedi","Açık kaynak yapılıp dağıtıldı","Dokunmatik ekranda çalışmadı"],"AVM iyiydi, dükkân yoktu.","mobmiras","klasik"],
+[9,"Babanın eski iş telefonunda fiziksel klavye ve şirket e-posta sunucusu bağlantısı var. En olası platform hangisidir?",["BlackBerry","Nokia MeeGo","Samsung BADA","Apple iOS"],"RIM BlackBerry ve BES.","mobmiras","senaryo"],
+[9,"Palm OS'nin uygulama ekosistemi, kısıtlı ______ geliştirme ortamı yüzünden sınırlı kaldı.",["Mojo","Xcode","Gradle","Cordova"],"Palm = PDA ve Mojo.","mobmiras","bosluk"],
+[9,"Slayta göre bir mobil platformun hayatta kalmasını en çok ne belirler?",["Mağaza, topluluk ve SDK","Yalnızca iyi bir çekirdek","Cihazın fiziksel klavyesi","Lisans ücretinin yüksekliği"],"Ekosistem zaferi.","mobgelecek","klasik"],
+[9,"Uygulaman yüzlerce farklı telefonda, kamerayı aynı komutla açıyor. Bunu sağlayan nedir?",["Donanım soyutlaması","Ekosistem zaferi","Vendor lock-in","Bölge transferi"],"Donanım standart API'lerin arkasındadır.","mobgelecek","senaryo"],
+[9,"Yapay zekânın buluta gitmeden telefonda çalışmasına ______ AI denir.",["on-device","cloud","open source","dial-up"],"On-device = cihaz üzerinde.","mobgelecek","bosluk"],
+[9,"Hangisi slaytta mobil sistemlerin gelecek başlıkları arasında geçmez?",["Çevirmeli bağlantı","Giyilebilir teknoloji","Otonom araçlar","Akıllı ev (IoT)"],"Dial-up geçmişte kaldı.","mobgelecek","olumsuz"],
+[9,"IoT kısaltması slaytta hangi alanla birlikte anılır?",["Akıllı ev cihazları","Kurumsal e-posta","Fiziksel klavye","Dosya sistemleri"],"IoT = nesnelerin interneti.","mobgelecek","eslestirme"],
+[10,"Slayta göre Windows ve Linux için keşfedilmiş zararlı yazılım sayıları hangisidir?",["11.000+ ve 800","800 ve 11.000+","5.000 ve 5.000","1.100 ve 80"],"Kalabalık çarşı ve anahtarlı site.","guvkar","sayisal"],
+[10,"Kontrol yaklaşımları hangisinde doğru verilmiştir?",["Windows sistem, Linux kullanıcı odaklı","Windows kullanıcı, Linux sistem odaklı","İkisi de tamamen sistem odaklı","İkisi de tamamen kullanıcı odaklı"],"Slayt: Windows sistem odaklı, Linux kullanıcı yönetimli.","guvkar","eslestirme"],
+[10,"Linux'ta çekirdek düzeyinde değişiklik için ne zorunludur?",["Root / sudo yetkisi","Defender onayı","OEM lisansı","Active Directory üyeliği"],"Açık yetkilendirme olmadan değişiklik yapılamaz.","guvkar","klasik"],
+[10,"Kaynak kodun sürekli denetlenmesi, ______ (zero-day) açıklarını hızla kapatır.",["sıfır gün","sıfır maliyet","ilk açılış","son sürüm"],"Zero-day = henüz yaması olmayan yeni açık.","guvkar","bosluk"],
+[10,"Hangisi Windows'un savunma katmanlarından biri değildir?",["Sudo","Defender","SmartScreen","Credential Guard"],"Sudo Linux'un yetkilendirme aracıdır.","guvkar","olumsuz"],
+[10,"Çekirdek tasarımı eşleştirmesi hangisinde doğrudur?",["Windows NT hibrit, Linux monolitik","Windows NT monolitik, Linux hibrit","İkisi de saf mikro çekirdek","İkisi de saf monolitik"],"Linux modüllerle (LKM) genişler.","cekkar","eslestirme"],
+[10,"Microsoft'un donanım sürücülerine verdiği onay hangisidir?",["WHQL","BSOD","LKM","GPL"],"BSOD mavi ekran, LKM Linux modülüdür.","cekkar","klasik"],
+[10,"Windows'ta yeni ekran kartı sürücüsü kurunca mavi ekran geldi. Slayta göre neden?",["Çekirdek kipi sürücü hatası","Depo adresinin eskimesi","Kabuk sürümünün eski olması","Swap alanının dolması"],"Çekirdek kipindeki sürücü hatası BSOD'ye yol açabilir.","cekkar","senaryo"],
+[10,"Üretici sürücü vermeyince Linux sürücülerinin birçoğu ______ mühendislikle yazılır.",["tersine","genetik","finansal","grafik"],"Cihaz incelenip nasıl çalıştığı çözülür.","cekkar","bosluk"],
+[10,"Komut ve yönetimle ilgili:<br>I. PowerShell bir Windows kabuğudur.<br>II. Bash ve Zsh Linux kabuklarıdır.<br>III. Linux sunucu GUI olmadan yönetilemez.<br>Yukarıdakilerden hangileri doğrudur?",["I ve II","Yalnız II","I ve III","I, II ve III"],"III yanlış: SSH ile GUI'siz yönetilir.","cekkar","oncul"],
+[10,"Hangi üçlü Linux paket yöneticilerinden oluşur?",["APT, DNF, Pacman","Bash, Zsh, cmd","NTFS, EXT4, XFS","GNOME, KDE, XFCE"],"Kabuk, dosya sistemi ve masaüstleriyle karıştırma.","paket","eslestirme"],
+[10,"Tek komutla hem işletim sistemini hem kurulu bütün programları güncelledin. Hangi sistemdesin?",["Linux","Windows","Symbian","MS-DOS"],"Birleşik güncelleme: apt upgrade.","paket","senaryo"],
+[10,"Windows'ta geleneksel yazılım temin modeli hangisidir?",["Her üreticinin kendi sitesi","Tek merkezî topluluk deposu","Yalnızca çekirdek modülleri","Yalnızca DVD ile dağıtım"],"Dağıtık temin modeli.","paket","klasik"],
+[10,"Hangisi Linux yazılım dağıtımının özelliği değildir?",["Uygulamaların ayrı ayrı güncellenmesi","Resmî depodan güvenli kurulum","Ofis paketinin hazır gelmesi","Tek komutla kurulum yapılması"],"Güncelleme parçalanması Windows'a aittir.","paket","olumsuz"],
+[10,"Linux'ta dağıtımın resmî yazılım deposuna İngilizce ______ denir.",["repository","registry","recovery","resolver"],"Kısaca “repo”.","paket","bosluk"],
+[10,"Slayta göre Windows lisans fiyatı hangi aralıktadır?",["45$ – 450$","0$ – 350$","200$ – 8.000$","0$ – 4.000$"],"0–350 Linux lisansı, 200–8.000 Windows desteği, 0–4.000 Linux desteği.","maliyet","sayisal"],
+[10,"Kurulum süreleri hangisinde doğrudur?",["Linux 15 dk, Windows 20 dk","Linux 20 dk, Windows 15 dk","İkisi de yaklaşık 15 dk","İkisi de yaklaşık 45 dk"],"Üstelik Linux'un süresine sürücüler ve ofis dâhildir.","maliyet","eslestirme"],
+[10,"Hangi Linux dağıtımları “çoğu ücretsizdir” kuralının kurumsal istisnasıdır?",["RHEL ve SLES","Mint ve Arch","Pardus ve Tails","Ubuntu ve Debian"],"Red Hat ve SUSE'nin kurumsal sürümleri.","maliyet","klasik"],
+[10,"Sunucuya çekirdek yaması gelmiş ama hizmet durmamalı. Slayta göre Linux ne sağlar?",["Yamayı canlı uygulama","Yamayı bir yıl erteleme","Yamayı yalnız Pazar kurma","Yamayı ücretli indirme"],"Çekirdek yamaları canlı uygulanabilir.","maliyet","senaryo"],
+[10,"Linux, gelişmiş ______ alanı yönetimiyle kilitlenmeleri ve yeniden başlatmayı önler.",["takas (swap)","kayıt (registry)","önyükleme","masaüstü"],"High uptime.","maliyet","bosluk"],
+[10,"Windows'un yerel olarak doğrudan tanıyamadığı dosya sistemi hangisidir?",["EXT4","FAT32","NTFS","UDF"],"Windows EXT ailesini doğrudan tanımaz.","fskar","klasik"],
+[10,"Linux yüklü bilgisayara NTFS biçimli harici disk taktın. Slayta göre ne olur?",["Okunur ve yazılır","Hiç tanınmaz","Yalnızca silinebilir","EXT4'e dönüştürülür"],"Linux FAT, FAT32 ve NTFS'yi okuyup yazar.","fskar","senaryo"],
+[10,"Hangisi Linux tarafında sayılan dosya sistemlerinden değildir?",["ISO 9660","Btrfs","XFS","ReiserFS"],"Slayt ISO 9660'ı Windows tarafında optik disk için sayar.","fskar","olumsuz"],
+[10,"Linux'ta her dağıtımın ayrı tasarım ekibi olmasının olumsuz yanı nedir?",["İş gücünün parçalanması","Esnekliğin azalması","Kodun kapanması","Lisansın pahalanması"],"Artısı esneklik, eksisi parçalanma.","fskar","klasik"],
+[10,"Slayta göre Linux eğitimi ağırlıklı olarak nerede verilir?",["Mühendislik fakültelerinde","İlkokulların bütün sınıflarında","Ortaokul seçmeli derslerinde","Anaokulu etkinliklerinde"],"Meslek lisesi, teknik yüksekokul ve mühendislik: uzmanlık düzeyi.","fskar","eslestirme"],
+[10,"BitLocker ve Domain Join özelliklerinin bulunmadığı sürüm hangisidir?",["Home","Pro","Enterprise","Education"],"Bunlar Pro ile başlar.","winsurum","klasik"],
+[10,"Yalnızca toplu lisansla (Volume Licensing) sunulan sürüm hangisidir?",["Enterprise","Home Edition","Professional","Education"],"Education Academic Volume, Home OEM ve Retail.","winsurum","eslestirme"],
+[10,"Evdeki Windows Home bilgisayarına işten Uzak Masaüstü ile bağlanmak istiyorsun ama olmuyor. Neden?",["Home yalnız client olabilir","Home internete bağlanamaz","Home 32-bit çalışır","Home şifre kabul etmez"],"Home host olamaz: başkasına bağlanır, kendisine bağlanılamaz.","winsurum","senaryo"],
+[10,"64-bit Home ve Pro sürümlerinin en fazla RAM desteği slayta göre nedir?",["128 GB ve 512 GB","4 GB ve 128 GB","512 GB ve 128 GB","64 GB ve 256 GB"],"32-bit'te hepsi 4 GB.","winsurum","sayisal"],
+[10,"Aşağıdaki ifadeler sırasıyla doğru (D) ya da yanlış (Y) olarak işaretlenirse hangisi elde edilir?<br>– Education, Enterprise'ın teknik özelliklerini taşır.<br>– Hyper-V, Home sürümünde vardır.<br>– Pro sürümünde Grup İlkesi (GPO) desteklenir.",["D, Y, D","D, Y, Y","Y, D, Y","D, D, D"],"Hyper-V Pro'dan itibaren ve yalnız 64-bit'te vardır.","winsurum","dy"],
+[10,"Şirket, çalışanların yalnız onaylı programları çalıştırmasını istiyor. Hangi araç?",["AppLocker","BranchCache","DirectAccess","Windows To Go"],"AppLocker = uygulama izin listesi.","kurumsal","senaryo"],
+[10,"Education sürümünde bile bulunmayan, yalnız Enterprise'a özel olan hangisidir?",["LTSB / LTSC","AppLocker","DirectAccess","Device Guard"],"Tek istisna LTSB/LTSC.","kurumsal","klasik"],
+[10,"Kurumsal araçlar için hangi eşleştirme doğrudur?",["BranchCache – şube önbelleği","AppLocker – USB'den açılış","DirectAccess – kimlik koruma","Device Guard – şube önbelleği"],"Tribündeki büfe: ana depoya gitmeden yakından almak.","kurumsal","eslestirme"],
+[10,"Windows'u USB bellekten taşınabilir olarak çalıştıran özellik Windows To ______ adını taşır.",["Go","Run","USB","Boot"],"Seyyar sahne: Windows To Go.","kurumsal","bosluk"],
+[10,"Hangisi yalnız Enterprise ve Education'da bulunan araçlardan değildir?",["BitLocker","Credential Guard","Device Guard","BranchCache"],"BitLocker Pro'da da vardır.","kurumsal","olumsuz"],
+[10,"5.000 bilgisayarı merkezden GPO ile yönetecek bir holding için karar matrisi ne önerir?",["Windows Enterprise + Active Directory","Linux Mint + LibreOffice + Samba","Windows Home + BranchCache + OEM","Arch Linux + Pacman + Samba"],"Geniş kurumsal BT altyapısı.","secim","senaryo"],
+[10,"Docker ve Bash ile çalışan geliştirici için öneri hangisidir?",["Linux (Ubuntu / Fedora / Arch)","Windows Home / Pro (Retail)","Windows Enterprise + GPO","Windows Education (Academic)"],"POSIX kabuk, yerel konteyner araçları.","secim","eslestirme"],
+[10,"Bireysel kullanıcı ve oyuncular için Windows önerilmesinin ana nedeni nedir?",["Sürücü ve oyun uyumluluğu","Kaynak kodunun açık olması","Arayüz gerektirmemesi","Lisansın ücretsiz olması"],"Donanım uyumu ve oyun ekosistemi.","secim","klasik"],
+[10,"Hangisi web sunucusunda Linux Server önerilmesinin gerekçesi değildir?",["Geniş oyun desteği","Yüksek uptime","Düşük RAM tüketimi","SSH ile yönetim"],"Oyun desteği ev kullanıcısının gerekçesidir.","secim","olumsuz"],
+[10,"Karar matrisinde veri merkezi için Debian veya ______ önerilir.",["RHEL","Tails","Home","Mint"],"Linux Server: Debian / RHEL.","secim","bosluk"]
 ];
 
 
@@ -1394,7 +2400,62 @@ const KARTLAR = [
 [4,'Dosya sistemleri','FAT16, FAT32, NTFS, HFS+, EXT4, ReFS. Kök: C:\\ veya /. Yol örneği: C:\\Ders\\Odev.txt.'],
 [4,'Virüs ve solucan','Virüs: programlara yerleşir, çoğalır, dosya siler. Solucan: bütünlüğü doğrudan bozmaz, ağ ve CPU\'yu tüketir.'],
 [4,'Savunma araçları','Şifreleme · Virüs tarama (imza) · Virüs izleme (gerçek zamanlı) · Bütünlük denetimi (boyut + hash).'],
-[4,'Komut yorumlayıcısı','Kullanıcı ile çekirdek arasındaki köprü; ayrı süreç. CLI (Batch, Shell) ve GUI.']
+[4,'Komut yorumlayıcısı','Kullanıcı ile çekirdek arasındaki köprü; ayrı süreç. CLI (Batch, Shell) ve GUI.'],
+[5,'Açık kaynağın 4 ilkesi','Şeffaflık · Hızlı hata giderme · Değiştirme özgürlüğü · Şirket esnekliği. Sahne: komşunun börek tarifi.'],
+[5,'GNU ve Linux: kim, ne zaman?','GNU: Richard Stallman, 1983 (araçlar). Çekirdek: Linus Torvalds, 1991, Minix\'ten esinlenerek. Linux 0.01: 5 Ekim 1991.'],
+[5,'GPL\'nin türetilmiş kod şartı','GPL kodundan üretilen yeni sürüm, kaynak kodu gizlenerek dağıtılamaz.'],
+[5,'Kernel, shell, GRUB, swap','Makinist · gişe · makasçı · yedek peron.'],
+[5,'X Window, KDE, GNOME','X Window grafik temeli. KDE: sürükle-bırak, KOffice. GNOME: sade, esnek.'],
+[5,'Root','Linux\'ta sınırsız yetkili tek yönetici: ağ ve servisler, kullanıcı açma/kapama, yedekleme.'],
+[5,'Dağıtım lakapları','Red Hat RPM · CentOS 10 yıl · Mint Windows\'tan geçiş · openSUSE YaST · Pardus TÜBİTAK · Slackware en eski · Tails Tor.'],
+[5,'Samba ve AppleTalk','Samba: Windows ile dosya/yazıcı paylaşımı. AppleTalk: macOS ile.'],
+[5,'Android\'in doğuşu','2003 Andy Rubin ve ekibi kurdu, 2005 Google satın aldı. Linux çekirdekli.'],
+[6,'CLI ve GUI editörleri','CLI: ed, vi, nano (SSH, sunucu). GUI: Kate, KWrite (renklendirme, sekme).'],
+[6,'nano kısayolları','^O kaydet (WriteOut), ^X çık. ^ = Ctrl.'],
+[6,'Kate','KDE Advanced Text Editor. Büyük ve çok sayıda dosya; kdebase paketiyle hazır gelir.'],
+[6,'LibreOffice\'in 6 parçası','Writer (Word) · Calc (Excel) · Impress (PowerPoint) · Draw (çizim) · Base (Access) · Math (denklem).'],
+[6,'GIMP, Inkscape, Blender, Scribus','Piksel (Photoshop) · Vektör (Illustrator) · 3B (Maya) · Sayfa düzeni (InDesign).'],
+[6,'Audacity, Hugin, CamStudio','Ses · panorama · ekran videosu (AVI, SWF).'],
+[6,'APT\'nin 4 komutu','update listeyi yeniler · install kurar · remove kaldırır, ayar kalır · purge ayarla birlikte siler.'],
+[6,'7-Zip, ClamWin, PDFCreator, InfraRecorder','Arşiv · Windows antivirüsü (ClamAV\'dan) · sanal PDF yazıcısı · CD/DVD yazma.'],
+[6,'FileZilla, Thunderbird, Pidgin','FTP/SFTP/FTPS, kaldığı yerden devam · Mozilla e-posta · çoklu protokol mesajlaşma.'],
+[7,'Dosya yönetiminin 3 görevi','Mantıksal–fiziksel haritalama · bellekler arası iletim · bütünlük, koruma, kurtarma.'],
+[7,'HDD\'nin 5 parçası','Plaka · kafa · iz · sektör (512 bayt) · küme. Sahne: pikap.'],
+[7,'SSD page ve block','Page 4 KB: yazılan en küçük birim. Block 512 KB = 128 page: silinen en küçük birim. Plane = 1024 block.'],
+[7,'HDD ve SSD: üstüne yazma','HDD doğrudan yazar. SSD yazamaz, önce blok silinir.'],
+[7,'FAT16 ve FAT32 sınırları','FAT16: 2 GB bölüm, kök dizinde 512 kayıt. FAT32: 2 TB bölüm, 4 GB tek dosya.'],
+[7,'NTFS\'nin üçlüsü','MFT (merkezî tablo) · ACL (izin) · EFS (şifreleme).'],
+[7,'Inode','Linux\'ta dosyanın kimlik numarası: boyut, tür, sahip, izin, zaman, işaretçiler. Dosya adı içermez.'],
+[7,'EXT2, EXT3, EXT4','EXT2: 1993. EXT3: journaling. EXT4: extents, 16 TB dosya, 1 EB bölüm.'],
+[7,'ReFS','Resilient File System: hasarlı bölümü izole eder, checksum ile kendini onarır. 256 ZB bölüm.'],
+[7,'Windows hangi dosya sisteminden açılır?','Yalnız FAT32 ve NTFS. İzin desteği olmayanlar: FAT32 ve ExFAT.'],
+[8,'DHCP\'nin 4 parametresi','IP adresi · alt ağ maskesi · varsayılan ağ geçidi · DNS sunucusu. Sahne: otele giriş.'],
+[8,'DORA','Discover · Offer · Request · ACK. Dördü de broadcast. Sahne: kiralık ev aramak.'],
+[8,'Recursive ve iterative','Recursive: sunucu cevabı bulup getirir. Iterative: sıradaki sunucuyu tarif eder.'],
+[8,'3 isim sunucusu','Birincil: elle kayıt. İkincil: kopya. Caching-only: zone dosyası yok, önbellek.'],
+[8,'DNS kayıtları','A: IPv4 · MX: e-posta · NS: yetkili sunucu · PTR: ters DNS.'],
+[8,'4 hosting türü','Shared (yurt) · VPS (daire) · Dedicated (müstakil ev) · Co-location (kendi karavanın).'],
+[8,'T1, T3, OC3','1,544 · 43 · 155 Mbps. Doluluk %50\'nin altında tutulur.'],
+[8,'VPN ve NAT','VPN: şifreli tünel. NAT: çok bilgisayar, tek genel IP.'],
+[8,'VTYS örnekleri','Açık kaynak: MySQL, PostgreSQL. Windows: SQL Server, Access. Banka: Oracle, IBM DB2.'],
+[8,'5 servisin sırası','DHCP → DNS → Web → Veritabanı → VPN/NAT. Sahne: şirkette ilk gün.'],
+[9,'Mobil OS\'nin öncelikleri','Pil ömrü · kısıtlı RAM · düşük ısı bütçesi · kablosuz ağ dalgalanması.'],
+[9,'Mobilin 4 çağı','Öncü (Palm, Symbian) · Kurumsal (BlackBerry) · Dokunmatik (2007 iPhone, Android) · Konsolidasyon.'],
+[9,'Android katmanları (alttan üste)','Linux çekirdeği · yerel kütüphaneler · ART · uygulama çatısı · uygulamalar. Sahne: tiyatro.'],
+[9,'Android sürüm yenilikleri','5.0: ART · 6.0: çalışma anında izin, parmak izi · 7.0: Vulkan.'],
+[9,'iOS katmanları (üstten alta)','Cocoa Touch · Media · Core Services · Core OS. Sahne: denize dalmak.'],
+[9,'Mobil geliştirme dilleri','Android: Java/Kotlin · iOS: Swift/Objective-C (Xcode, Mac zorunlu) · Windows Phone: C# · Symbian: C++.'],
+[9,'MeeGo ve BADA','MeeGo = Intel Moblin + Nokia Maemo. BADA = Samsung, sensör API\'leri.'],
+[9,'Bir platformu ne yaşatır?','Uygulama mağazası, geliştirici topluluğu ve SDK. Yalnız iyi çekirdek yetmez.'],
+[10,'Zararlı yazılım sayıları','Windows 11.000+, Linux 800 civarı.'],
+[10,'Çekirdek tasarımları','Windows NT: hibrit. Linux: monolitik + yüklenebilir modül (LKM).'],
+[10,'WHQL ve BSOD','WHQL: Microsoft onaylı sürücü. BSOD: çekirdek kipi sürücü hatasında mavi ekran.'],
+[10,'Güncelleme farkı','Linux: apt upgrade ile sistem ve programlar birlikte. Windows: her uygulama ayrı güncellenir.'],
+[10,'Maliyet rakamları','Lisans: Win 45–450$, Linux 0–350$. Destek: Win 200–8.000$, Linux 0–4.000$. Kurulum: 20 dk / 15 dk.'],
+[10,'Dosya sistemi desteği','Linux FAT32 ve NTFS\'yi de okuyup yazar. Windows EXT\'i doğrudan tanımaz.'],
+[10,'Home\'da olmayanlar','BitLocker, Hyper-V, Domain Join, GPO; Uzak Masaüstünde host olma. RAM sınırı 128 GB.'],
+[10,'Enterprise\'a özel 7 araç','AppLocker · Credential Guard · Device Guard · DirectAccess · BranchCache · Windows To Go · LTSC. Sahne: konser alanı.'],
+[10,'Kime hangi sistem?','Ev ve oyun: Windows Home/Pro · Geliştirici: Linux · Web sunucusu: Linux Server · Büyük kurum: Enterprise + AD.']
 ];
 
 /* =====================================================================
@@ -1406,7 +2467,12 @@ try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) { S = {}; }
 S.done = S.done || {}; S.cards = S.cards || {}; S.qok = S.qok || {}; S.z = S.z || {};
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
 
-const LEVELS = [[0,'Vakum Tüpü'],[100,'Transistör'],[250,'Entegre Devre'],[420,'LSI Çip'],[620,'Dağıtık Maestro']];
+const LEVELS = [[0,'Vakum Tüpü'],[100,'Transistör'],[250,'Entegre Devre'],[420,'LSI Çip'],[620,'Dağıtık Maestro'],[950,'Mobil Çip'],[1400,'Root']];
+/* iki kısım: 101 = ilk kısım (s. 1–51), 102 = ikinci kısım (s. 52–112) */
+const KISIM = [{id:101, ad:'İlk kısım', s:'1–51', b:BOLUMLER.filter(b=>b.no<=4)}, {id:102, ad:'İkinci kısım', s:'52–112', b:BOLUMLER.filter(b=>b.no>4)}];
+const inScope = (no, sc) => !sc || (sc>100 ? KISIM.find(k=>k.id===sc).b.some(b=>b.no===no) : no===sc);
+const SCOPES = [0, 101, 102, ...BOLUMLER.map(b=>b.no)];
+const scopeAd = s => !s ? 'Hepsi' : s>100 ? KISIM.find(k=>k.id===s).ad+' (s. '+KISIM.find(k=>k.id===s).s+')' : s+'. '+BOLUMLER[s-1].ad;
 const ALL_KONU = BOLUMLER.flatMap(b => b.konular.map(k => ({...k, b:b.id})));
 const qid = (q,i) => 'q'+i;
 function xp(){
@@ -1461,6 +2527,61 @@ function adim(steps, label){
     };
     nb.onclick = () => { if(i<steps.length-1){ i++; draw(); } };
     el.querySelector('[data-a=r]').onclick = () => { i=-1; draw(); d.innerHTML='<span class="muted">Başlamak için düğmeye bas.</span>'; };
+  };
+}
+
+/* önce tahmin et, sonra aç: rows = [satır başlığı, [hücreler]] */
+function tablo(cols, rows, ilk=''){
+  return el => {
+    el.innerHTML = `<div class="tblwrap"><table class="syn"><thead><tr><th>${ilk}</th>${cols.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>
+      ${rows.map((r,ri)=>`<tr><th scope="row">${r[0]}</th>${r[1].map((c,ci)=>`<td data-p="${ri},${ci}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+      <div class="row"><button class="btn" data-a="all">Hepsini aç</button><button class="btn" data-a="hide">Hepsini kapat</button><span class="muted" style="font-size:.85rem">Önce tahmin et, sonra kutuya dokun.</span></div>`;
+    const tds = el.querySelectorAll('td');
+    const show = td => { const [r,c] = td.dataset.p.split(','); td.textContent = rows[r][1][c]; td.classList.add('shown'); };
+    const hide = td => { const [r,c] = td.dataset.p.split(','); td.classList.remove('shown'); td.innerHTML = `<button aria-label="${rows[r][0]}, ${cols[c]}: cevabı aç">?</button>`; td.firstChild.onclick = () => show(td); };
+    tds.forEach(hide);
+    el.querySelector('[data-a=all]').onclick = () => tds.forEach(show);
+    el.querySelector('[data-a=hide]').onclick = () => tds.forEach(hide);
+  };
+}
+/* hızlı eşleştirme: pairs = [[ipucu, cevap], …] */
+function esle(pairs, soru){
+  return el => {
+    const all = [...new Set(pairs.map(p=>p[1]))];
+    let ord, i, ok;
+    const start = () => { ord = shuffle(pairs); i = 0; ok = 0; draw(); };
+    const draw = () => {
+      if (i >= ord.length) { el.innerHTML = `<div class="qbox"><div class="qq">Bitti: ${ord.length} eşleştirmeden <b>${ok}</b> tanesi doğru.</div><div><button class="btn pri">Tekrar</button></div></div>`; el.querySelector('button').onclick = start; return; }
+      const [ip, cev] = ord[i], op = shuffle([cev, ...shuffle(all.filter(x=>x!==cev)).slice(0,3)]);
+      el.innerHTML = `<div class="qbox"><div class="muted mono" style="font-size:.95rem">${i+1}/${ord.length} · doğru: ${ok}</div><div class="qq">${soru}<br><b>${ip}</b></div>
+        <div class="opts">${op.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div><div class="res" aria-live="polite"></div></div>`;
+      el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+        const good = op[+b.dataset.j]===cev;
+        el.querySelectorAll('.opt').forEach((x,j)=>{ x.disabled = true; if (op[j]===cev) x.classList.add('right'); });
+        if (good) ok++; else b.classList.add('wrong');
+        const r = el.querySelector('.res'); r.className = 'res '+(good?'good':'badc'); r.textContent = good ? 'Doğru! ' : `Doğrusu: ${cev}. `;
+        const nb = document.createElement('button'); nb.className = 'btn'; nb.textContent = i===ord.length-1 ? 'Sonucu gör' : 'Sıradaki →';
+        nb.onclick = () => { i++; draw(); }; r.after(nb); nb.focus({preventScroll:true});
+      });
+    };
+    start();
+  };
+}
+/* doğru sırayla tıkla: items = [[ad, açıklama], …] */
+function sirala(items, yonerge){
+  return el => {
+    let next, miss, pool;
+    const start = () => { next = 0; miss = 0; pool = shuffle(items.map((x,i)=>i)); draw(); };
+    const draw = () => {
+      const son = next===items.length;
+      el.innerHTML = `<p class="muted" style="font-size:.95rem">${yonerge}</p>
+        <ol class="steps">${items.slice(0,next).map(x=>`<li><b>${x[0]}</b> <span class="muted">· ${x[1]}</span></li>`).join('')}</ol>
+        <div class="lst">${pool.filter(i=>i>=next).map(i=>`<button class="lst-b" data-i="${i}">${items[i][0]}</button>`).join('')}</div>
+        <div class="res ${son?'good':''}" aria-live="polite">${son?`Tamam! ${miss} hata ile bitirdin.`:''}</div>${son?'<div><button class="btn">Tekrar oyna</button></div>':''}`;
+      el.querySelectorAll('.lst-b').forEach(b=>b.onclick=()=>{ if (+b.dataset.i===next) { next++; draw(); } else { miss++; b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); } });
+      if (son) el.querySelector('.btn').onclick = start;
+    };
+    start();
   };
 }
 
@@ -1733,7 +2854,51 @@ const W = {
       el.querySelector('[data-a=r]').onclick=()=>{ seed(); draw(); };
     };
     seed(); draw();
-  }
+  },
+  linTarih: sirala([['GNU Projesi','1983, Richard Stallman'],['İlk çalışan çekirdek','Ağustos 1991, Linus Torvalds'],['Linux 0.01','5 Ekim 1991, ilk resmî sürüm'],['Android\'in kuruluşu','2003, Andy Rubin'],['Google\'ın Android\'i alması','2005']], 'Olayları <b>eskiden yeniye</b> sırayla tıkla. Son ikisi 9. konudan.'),
+  dagitim: esle([['RPM paket standardı','Red Hat / Fedora'],['10 yıla varan destek, Red Hat Enterprise kaynaklı','CentOS 7'],['Windows\'tan geçişi kolaylaştırır, Cinnamon/MATE','Linux Mint'],['YaST yönetim aracı','openSUSE'],['TÜBİTAK, kamu uyumu','Pardus'],['Tor ağı, iz bırakmaz','Tails'],['En eski bağımsız dağıtım','Slackware'],['Modüler, tam kontrol','Arch'],['Çok geniş paket deposu, hem masaüstü hem sunucu','Debian / Ubuntu']], 'Hangi dağıtım?'),
+  winlin: tablo(['Windows','Linux'], [['Kullanıcı yetkisi',['Varsayılan yerel yönetici','Kısıtlı, değişiklik yalnız root']],['Güvenlik',['Kapalı kod, zararlıya daha açık','Şeffaf kod, SELinux']],['Sürücü',['Üreticiden resmî, tak-çalıştır','Çoğu çekirdekle yerleşik']],['Ofis ve grafik',['MS Office, Adobe','LibreOffice, GIMP']],['Ağ',['Active Directory','Samba, NFS, Apache']]], 'Kriter'),
+  ofis: esle([['Tez yazacaksın (Word muadili)','Writer'],['Harçlık tablosunu formülle toplayacaksın (Excel)','Calc'],['Slayt gösterisi (PowerPoint)','Impress'],['Akış şeması çizeceksin','Draw'],['İlişkisel veritabanı, sorgu, form (Access)','Base'],['Belgeye karmaşık bir denklem koyacaksın','Math']], 'Hangi parça?'),
+  tasarim: tablo(['İşi','Neyin yerine?'], [['GIMP',['Piksel tabanlı resim işleme','Photoshop']],['Inkscape',['Vektörel çizim (SVG)','Illustrator, Corel Draw']],['Blender',['3B modelleme ve animasyon','3ds Max, Maya']],['Scribus',['Sayfa düzeni, matbaa','InDesign, QuarkXPress']]], 'Program'),
+  apt: esle([['Depodaki paket listesini yenile','sudo apt-get update'],['phpmyadmin kur','sudo apt-get install phpmyadmin'],['phpmyadmin\'i kaldır, ayarları kalsın','sudo apt-get remove phpmyadmin'],['phpmyadmin\'i ayarlarıyla birlikte sil','sudo apt-get purge phpmyadmin']], 'Terminale ne yazarsın?'),
+  ssd(el){
+    let st, log;
+    const say = m => { log.unshift(m); log = log.slice(0,4); };
+    const reset = () => { st = [0,0,0,0,0,0,0,0]; log = ['Blok boş. 8 page görünüyor (gerçekte 128 tane var).']; };
+    const draw = () => {
+      el.innerHTML = `<div class="muted mono" style="font-size:.95rem">1 BLOCK · küçültülmüş model · her kutu 4 KB'lık bir page</div>
+        <div class="ram">${st.map((s,i)=>`<div class="slot ${s?'full':''}"><b>${s===1?'dolu':s===2?'eski':'boş'}</b><small>page ${i+1}</small></div>`).join('')}</div>
+        <div class="row"><button class="btn pri" data-a="w">Veri yaz</button><button class="btn" data-a="u">Veriyi güncelle</button><button class="btn" data-a="e">Bloğu sil</button></div>
+        <div class="log" aria-live="polite">${log.map(l=>`<div>${l}</div>`).join('')}</div>`;
+      el.querySelector('[data-a=w]').onclick = () => { const f = st.indexOf(0); if (f<0) say('Boş page kalmadı. Üstüne yazılamaz: önce bloğu sil.'); else { st[f] = 1; say(`Page ${f+1} yazıldı (en küçük yazma birimi).`); } draw(); };
+      el.querySelector('[data-a=u]').onclick = () => { const o = st.indexOf(1), f = st.indexOf(0); if (o<0) say('Güncellenecek dolu page yok.'); else if (f<0) say('Boş page yok. Önce bloğu silmek gerekir.'); else { st[o] = 2; st[f] = 1; say(`Page ${o+1} üstüne yazılamadı: yeni hâli page ${f+1}'e yazıldı, eskisi geçersiz oldu.`); } draw(); };
+      el.querySelector('[data-a=e]').onclick = () => { st = st.map(()=>0); say('Bloğun TAMAMI silindi. Tek page silmek mümkün değil.'); draw(); };
+    };
+    reset(); draw();
+  },
+  hddssd: tablo(['HDD','SSD'], [['Nereye yazar?',['Boş sektöre','4 KB boş page\'e']],['Silince ne gider?',['Yalnız dizin kaydı','Yalnız dizin kaydı']],['Üstüne yazma',['Doğrudan yazar','Yazamaz, önce blok silinir']],['Darbe direnci (çalışırken)',['55g','1500g']],['Gecikme',['Milisaniye (ms)','Mikrosaniye (µs)']]], 'Davranış'),
+  fskarsi: tablo(['En büyük dosya','En büyük bölüm','İzin','Windows boot'], [['FAT32',['4 GB','2 TB (resmî 8 TB)','Yok','Evet']],['NTFS',['16 TB – 16 EB','16 TB – 16 EB','ACL, EFS','Evet']],['EXT4',['16 TB','1 EB','POSIX, ACL','Hayır']],['ExFAT',['127 PB','64 ZB','Yok','Hayır']],['ReFS',['16 EB','256 ZB','Gelişmiş ACL','Hayır']]], 'Sistem'),
+  dora: adim([
+    {t:'Discover',d:'İstemci → herkese: “IP veren var mı? MAC adresim bu.” (IP kiralama isteği, broadcast)'},
+    {t:'Offer',d:'Sunucu → herkese: “Havuzda 192.168.1.20 boş, ister misin?” (teklif, broadcast)'},
+    {t:'Request',d:'İstemci → herkese: “Şu sunucunun teklifini seçtim.” (seçim, broadcast)'},
+    {t:'ACK',d:'Sunucu → herkese: “Onaylandı, adres senin.” (onay, broadcast)'}
+  ], 'Bilgisayarı ağa bağla'),
+  kayit: esle([['Alan adının IPv4 adresi','A'],['E-posta sunucusu','MX'],['Yetkili isim sunucusu','NS'],['IP\'den isme, ters DNS','PTR']], 'Hangi DNS kaydı?'),
+  android: liste([
+    {tag:'5',t:'Uygulama katmanı',d:'Java/Kotlin uygulamaları, .apk paketi. Kullanıcının dokunduğu yer. (sahnedeki oyuncular)'},
+    {tag:'4',t:'Uygulama çatısı (framework)',d:'Aktivite, pencere, içerik ve bildirim yöneticileri; geliştiriciye API. (yönetmen)'},
+    {tag:'3',t:'Android Runtime (ART)',d:'Android 5.0\'da Dalvik\'in yerine geldi; AOT derleme. (sahne ekibi)'},
+    {tag:'2',t:'Yerel kütüphaneler (C/C++)',d:'SQLite, WebKit, OpenGL ES, Surface Manager, libc. (dekor deposu)'},
+    {tag:'1',t:'Linux çekirdeği',d:'Güvenlik, bellek, süreç izolasyonu, ağ, sürücüler. (binanın temeli ve elektriği)'}
+  ], {stack:true, step:6, note:'<span>↑ kullanıcı</span><span>donanım ↓</span>'}),
+  ios: esle([['Parmakla kaydırma, jestler, UIKit','Cocoa Touch'],['Core Animation, Metal, video oynatma','Media'],['Core Location ile konum alma','Core Services'],['SQLite ve dosya yönetimi','Core Services'],['BSD soketleri, donanım sürücüleri','Core OS'],['Mac OS X (Unix türevi) çekirdek','Core OS']], 'iOS\'un hangi katmanı?'),
+  mobmatris: tablo(['Android','iOS','Windows Phone','Symbian'], [['Çekirdek',['Linux (açık)','Mac OS X / Unix (kapalı)','Windows CE / NT (kapalı)','Tescilli C++']],['Dil',['Java / Kotlin','Swift / Objective-C','C# (.NET)','C++']],['Geliştirme ortamı',['Android Studio','Xcode (Mac zorunlu)','Visual Studio','Carbide.c++']],['Çalışma zamanı',['ART','Yerel kod','CLR','Yerel kod']],['Pazar',['Lider, %70+','%28+','Sona erdi','Sona erdi']]], 'Kriter'),
+  mobmiras: esle([['Fiziksel klavye, kurumsal e-posta, RIM','BlackBerry'],['Live Tiles, Office uyumu','Windows Phone'],['Nokia, C++, bir zamanların en yaygını','Symbian'],['Moblin + Maemo birleşimi','MeeGo'],['Samsung, sensör API\'leri','BADA'],['PDA öncüsü, Mojo ortamı','Palm OS']], 'Hangi platform?'),
+  cekkar: tablo(['Windows','Linux'], [['Çekirdek tasarımı',['Hibrit (NT)','Monolitik + LKM']],['Sürücü kaynağı',['Üretici, WHQL onaylı','Çekirdeğe gömülü, topluluk']],['Sürücü hatası',['Mavi ekran (BSOD) olabilir','Çöken servis gerisini kilitlemez']],['Kabuk',['cmd.exe, PowerShell','Bash, Zsh']],['Uzaktan yönetim',['GUI gereksinimi yüksek','GUI\'siz, SSH ile']]], 'Konu'),
+  maliyet: tablo(['Windows','Linux'], [['Lisans',['45$ – 450$','0$ – 350$']],['Yıllık destek',['200$ – 8.000$','0$ – 4.000$']],['Kurulum',['~20 dk, yalnız OS','~15 dk, her şey dâhil']],['Bellek',['Zamanla yeniden başlatma ister','Gelişmiş swap, yüksek uptime']],['Güncelleme',['Bazen zorunlu yeniden başlatma','Yılda 2–3 sürüm, canlı yama']]], 'Kriter'),
+  winsurum: tablo(['Home','Pro','Enterprise','Education'], [['En çok RAM (64-bit)',['128 GB','512 GB','512 GB','512 GB']],['Lisans',['OEM, Retail','OEM, Retail, Volume','Volume','Academic Volume']],['BitLocker ve EFS',['Hayır','Evet','Evet','Evet']],['Hyper-V (64-bit)',['Hayır','Evet','Evet','Evet']],['Domain Join, GPO',['Hayır','Evet','Evet','Evet']],['Uzak Masaüstü',['Yalnız client','Client + host','Client + host','Client + host']],['AppLocker',['Hayır','Hayır','Evet','Evet']],['LTSB / LTSC',['Hayır','Hayır','Evet','Hayır']]], 'Özellik'),
+  secim: esle([['Oyun oynayan bir lise öğrencisi','Windows Home / Pro'],['Docker ve Bash kullanan yazılımcı','Linux (Ubuntu / Fedora / Arch)'],['Yıllarca kapanmaması gereken web sunucusu','Linux Server (Debian / RHEL)'],['GPO ile yönetilecek 5.000 bilgisayarlı banka','Windows Enterprise + AD'],['Ekipmanına en kolay sürücü arayan ev kullanıcısı','Windows Home / Pro'],['Arayüzsüz, SSH ile yönetilecek makine','Linux Server (Debian / RHEL)']], 'Hangisini önerirsin?')
 };
 
 /* =====================================================================
@@ -1761,13 +2926,13 @@ function viewHarita(){
   const x = xp(), li = levelOf(x), next = LEVELS[li+1];
   main.innerHTML = `
   <section class="desk-title">
-    <span class="term">C:\\VIZE&gt; isletim_sistemleri.exe · sayfa 1–51</span>
+    <span class="term">C:\\VIZE&gt; isletim_sistemleri.exe · sayfa 1–112</span>
     <h1>Çekirdek Kampı</h1>
     <p>İşletim sistemlerini bir işletim sisteminin içinde çalış. ${BOLUMLER.length} klasör, ${N_KONU} konu; her konu günlük hayattan bir sahneyle başlıyor, ardından kısa anlatım, sarı bir kanca notu ve sınav ipuçları geliyor. Bütün kavramları birbirine bağlamak için <a href="#restoran" style="color:var(--on-desk);font-weight:700">Restoran haritası</a>'na bak.</p>
   </section>
-  <nav class="icons" aria-label="Bölümler">
-    ${BOLUMLER.map(b=>{ const [d,t]=chapProgress(b); return `<a class="dicon" href="#${b.id}">${folderSVG(b.no)}<span class="lbl">${b.ad}</span><span class="sub">${d}/${t} konu</span></a>`; }).join('')}
-  </nav>
+  ${KISIM.map(kk=>`<section class="kisim"><h2>${kk.ad} <span>sayfa ${kk.s}</span></h2><nav class="icons" aria-label="${kk.ad} bölümleri">
+    ${kk.b.map(b=>{ const [d,t]=chapProgress(b); return `<a class="dicon" href="#${b.id}">${folderSVG(b.no)}<span class="lbl">${b.ad}</span><span class="sub">${d}/${t} konu</span></a>`; }).join('')}
+  </nav></section>`).join('')}
   <section class="win">${winBar('BOOT.LOG')}
     <div class="dosbox" aria-hidden="true">
       C:\\&gt; ROM mikroprogram kontrolü ........ <span class="g">TAMAM</span><br>
@@ -1781,7 +2946,7 @@ function viewHarita(){
       <div class="xpbig">${x} XP</div>
       <span class="meter amber" style="grid-column:1/-1"><i style="width:${next?((x-LEVELS[li][0])/(next[0]-LEVELS[li][0])*100):100}%"></i></span>
       <div class="ladder">${LEVELS.map((l,j)=>`<span class="${j===li?'on':(j<li?'past':'')}">${l[1]} · ${l[0]}</span>`).join('')}</div>
-      <p class="muted" style="grid-column:1/-1;font-size:.92rem">Seviyeler bilgisayar nesillerinden geliyor. Konu bitirmek +10 XP, kartı “biliyorum” demek +2 XP, bir soruyu ilk kez doğru yapmak +5 XP.${next?` Sonraki seviye için ${next[0]-x} XP kaldı.`:''}</p>
+      <p class="muted" style="grid-column:1/-1;font-size:.92rem">Seviyeler bilgisayarın tarihinden geliyor. Konu bitirmek +10 XP, kartı “biliyorum” demek +2 XP, bir soruyu ilk kez doğru yapmak +5 XP.${next?` Sonraki seviye için ${next[0]-x} XP kaldı.`:''}</p>
     </div></div>
   </section>
   <section class="win">${winBar('BOLUMLER')}
@@ -1855,7 +3020,7 @@ function viewBolum(b){
 
 /* ---------- kartlar ---------- */
 const FC = { scope:0, deck:[], i:0 };
-function buildDeck(){ FC.deck = shuffle(KARTLAR.map((c,i)=>({c,i})).filter(o=>!FC.scope||o.c[0]===FC.scope)); FC.i = 0; }
+function buildDeck(){ FC.deck = shuffle(KARTLAR.map((c,i)=>({c,i})).filter(o=>inScope(o.c[0],FC.scope))); FC.i = 0; }
 function viewKartlar(){
   if (!FC.deck.length) buildDeck();
   const known = KARTLAR.filter((c,i)=>S.cards[i]).length;
@@ -1864,7 +3029,7 @@ function viewKartlar(){
     <div class="win-body">
       <h1 style="font-family:var(--f-pixel);font-size:clamp(1.8rem,6vw,2.4rem)">Kartlar</h1>
       <p class="muted">Karta dokun ya da boşluk tuşuna bas, çevir. Bildiklerini “Biliyorum” ile işaretle; “Tekrar sor” dediğin kart destenin sonuna gider.</p>
-      <div class="seg" role="group" aria-label="Bölüm seç">${[0,1,2,3,4].map(s=>`<button data-s="${s}" class="${FC.scope===s?'on':''}" aria-pressed="${FC.scope===s}">${s?'Bölüm '+s:'Hepsi'}</button>`).join('')}</div>
+      <div class="seg" role="group" aria-label="Bölüm seç">${SCOPES.map(s=>`<button data-s="${s}" class="${FC.scope===s?'on':''}" aria-pressed="${FC.scope===s}">${scopeAd(s)}</button>`).join('')}</div>
       <div class="chap-meta"><span>${known}/${KARTLAR.length} kart biliniyor</span><span class="meter"><i style="width:${known/KARTLAR.length*100}%"></i></span></div>
     </div></section>
     ${o?`<div class="qmeta" style="color:var(--on-desk)"><span>Kart ${FC.i+1}/${FC.deck.length}</span><span>Bölüm ${o.c[0]}${S.cards[o.i]?' · biliniyor':''}</span></div>
@@ -1895,7 +3060,7 @@ function qStem(s){
   return `<h1 class="qtitle">${L[0]}</h1><ul class="qlist">${L.slice(1).map(x=>`<li>${x}</li>`).join('')}</ul>${last?`<p class="qtitle" style="font-size:1.1rem;margin:0">${last}</p>`:''}`;
 }
 function startQuiz(onlyIdx){
-  let idx = SORULAR.map((q,i)=>i).filter(i=>QZ.konu ? SORULAR[i][4]===QZ.konu : (!QZ.scope||SORULAR[i][0]===QZ.scope) && (!QZ.tarz||SORULAR[i][5]===QZ.tarz));
+  let idx = SORULAR.map((q,i)=>i).filter(i=>QZ.konu ? SORULAR[i][4]===QZ.konu : inScope(SORULAR[i][0],QZ.scope) && (!QZ.tarz||SORULAR[i][5]===QZ.tarz));
   if (onlyIdx) idx = onlyIdx;
   idx = shuffle(idx); if (QZ.count && !onlyIdx && !QZ.konu) idx = idx.slice(0, QZ.count);
   QZ.pool = idx.map(i => ({ i, opts: shuffle(SORULAR[i][2].map((t,j)=>({t, ok:j===0}))) }));
@@ -1907,7 +3072,7 @@ function viewSinav(){
       <div class="win-body">
         <h1 style="font-family:var(--f-pixel);font-size:clamp(1.8rem,6vw,2.4rem)">Deneme sınavı</h1>
         <p class="muted">${SORULAR.length} soruluk banka. Şıklar her seferinde karışır, her cevaptan sonra kısa bir açıklama gelir.</p>
-        <div><div class="seg-h">Kapsam</div><div class="seg" data-g="scope">${[0,1,2,3,4].map(s=>`<button data-v="${s}" class="${QZ.scope===s?'on':''}" aria-pressed="${QZ.scope===s}">${s?'Bölüm '+s+' ('+SORULAR.filter(q=>q[0]===s).length+')':'Hepsi'}</button>`).join('')}</div></div>
+        <div><div class="seg-h">Kapsam</div><div class="seg" data-g="scope">${SCOPES.map(s=>`<button data-v="${s}" class="${QZ.scope===s?'on':''}" aria-pressed="${QZ.scope===s}">${scopeAd(s)} · ${SORULAR.filter(q=>inScope(q[0],s)).length}</button>`).join('')}</div></div>
         <div><div class="seg-h">Soru tarzı</div><div class="seg" data-g="tarz">${['',...Object.keys(TARZ_AD)].map(z=>`<button data-v="${z}" class="${QZ.tarz===z?'on':''}" aria-pressed="${QZ.tarz===z}">${z?TARZ_AD[z]+' ('+SORULAR.filter(q=>q[5]===z).length+')':'Hepsi'}</button>`).join('')}</div></div>
         <div><div class="seg-h">Soru sayısı</div><div class="seg" data-g="count">${[10,20,0].map(c=>`<button data-v="${c}" class="${QZ.count===c?'on':''}" aria-pressed="${QZ.count===c}">${c||'Hepsi'}</button>`).join('')}</div></div>
         <div><button class="btn pri" data-a="go">Sınavı başlat</button></div>
@@ -1928,7 +3093,7 @@ function viewSinav(){
   }
   if (QZ.i >= QZ.pool.length) {
     const n = QZ.pool.length, pct = Math.round(QZ.score/n*100);
-    const msg = pct>=85 ? 'Maestro seviyesi. Vizeye hazırsın.' : pct>=60 ? 'İyi gidiyor. Yanlışlarına bak, kancaları tekrar et.' : 'Biraz daha çalışalım. Yanlışların ait olduğu bölümleri tekrar oku.';
+    const msg = pct>=85 ? 'Maestro seviyesi. Sınava hazırsın.' : pct>=60 ? 'İyi gidiyor. Yanlışlarına bak, kancaları tekrar et.' : 'Biraz daha çalışalım. Yanlışların ait olduğu bölümleri tekrar oku.';
     main.innerHTML = `<section class="win">${winBar('SONUC.TXT')}<div class="win-body">
       <div class="score">${QZ.score}/${n}</div><p><b>%${pct}</b> · ${msg}</p>
       <div class="row"><button class="btn pri" data-a="new">Yeni sınav</button>${QZ.wrong.length?'<button class="btn" data-a="retry">Sadece yanlışlarımı sor</button>':''}<button class="btn" data-a="set">Ayarlar</button></div></div></section>
@@ -1988,9 +3153,9 @@ function sahneKutusu(b){
   const ls = LISTELER.filter(L=>b.konular.some(k=>k.id===L.konu));
   return `<section class="win">${winBar('SAHNELER.TXT')}<div class="win-body">
     <h2 style="font-family:var(--f-pixel);font-size:1.4rem">Bu bölümde ezber yok, sahne var</h2>
-    <p>Bu bölümde çok liste var. Hepsini kısaltma cümleleriyle ezberlersen yenisi eskisinin üstüne yazılır. O yüzden <b>her listeyi tek ve farklı bir sahneye</b> koyduk. Listeyi hatırlamaya çalışma; sahneyi kafanda oynat, sıra kendiliğinden gelir.</p>
+    <p>Listeleri kısaltma cümleleriyle ezberlersen yenisi eskisinin üstüne yazılır. O yüzden <b>her listenin tek ve farklı bir sahnesi</b> var. Listeyi hatırlamaya çalışma; sahneyi kafanda oynat, sıra kendiliğinden gelir.</p>
     <div class="scenemap">${ls.map(L=>`<a href="#${b.id}" data-jump="${L.konu}"><span>${L.ad}</span><b>${L.sahne}</b></a>`).join('')}</div>
-    <p class="muted" style="font-size:.92rem">Her konunun içinde listeyi kendin kurduğun bir zincir var. Hepsini karışık çalışmak için <a href="#atolye" style="color:var(--link);font-weight:700">Liste atölyesi</a>'ne git.</p>
+    <p class="muted" style="font-size:.92rem">Listesi olan konuların içinde, onu kendin kurduğun bir zincir var. Hepsini karışık çalışmak için <a href="#atolye" style="color:var(--link);font-weight:700">Liste atölyesi</a>'ne git.</p>
   </div></section>`;
 }
 const AT = { cur: null };
@@ -1998,7 +3163,7 @@ function viewAtolye(){
   const tot = LISTELER.length, done = LISTELER.filter(L=>S.z[L.id]).length;
   main.innerHTML = `<section class="win">${winBar('ATOLYE.EXE')}<div class="win-body">
       <h1 style="font-family:var(--f-pixel);font-size:clamp(1.8rem,6vw,2.4rem)">Liste atölyesi</h1>
-      <p>3. ve 4. bölümdeki ${tot} listenin hepsi burada. Her listenin <b>kendine ait tek bir sahnesi</b> var, sahneler birbirine hiç benzemiyor; bu yüzden biri diğerinin üstüne yazılmaz. Önce sahneyi hatırla, sonra listeyi zincir gibi kur.</p>
+      <p>Kitaptaki ${tot} sıralı listenin hepsi burada. Her listenin <b>kendine ait tek bir sahnesi</b> var, sahneler birbirine hiç benzemiyor; bu yüzden biri diğerinin üstüne yazılmaz. Önce sahneyi hatırla, sonra listeyi zincir gibi kur.</p>
       <div class="chap-meta"><span>${done}/${tot} zincir en az bir kez kuruldu</span><span class="meter"><i style="width:${done/tot*100}%"></i></span></div>
     </div></section>
     <section class="win">${winBar('SAHNE_HARITASI')}<div class="win-body">
@@ -2073,7 +3238,7 @@ function renderStart(){
      <li><a href="#sinav"><svg viewBox="0 0 28 24" aria-hidden="true"><rect x="4" y="2" width="20" height="20" fill="#FCFBF7" stroke="#17192A" stroke-width="2"/><path d="M9 12l3 3 6-6" stroke="#1C7348" stroke-width="2.5" fill="none"/></svg><span>Deneme sınavı</span></a></li>
      <li><a href="#kancalar"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M5 2h18v14l-6 6H5z" fill="#FFE27A" stroke="#17192A" stroke-width="2"/></svg><span>Kanca listesi</span></a></li>
      <li><a href="#restoran"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M4 12c0-5 4-9 10-9s10 4 10 9z" fill="#FCFBF7" stroke="#17192A" stroke-width="2"/><rect x="2" y="12" width="24" height="5" fill="#F2B13C" stroke="#17192A" stroke-width="2"/></svg><span>Restoran haritası<small>bütün kavramlar tek benzetmede</small></span></a></li>
-     <li><a href="#atolye"><svg viewBox="0 0 28 24" aria-hidden="true"><rect x="2" y="2" width="11" height="8" fill="#FFE27A" stroke="#17192A" stroke-width="2"/><rect x="15" y="14" width="11" height="8" fill="#F2B13C" stroke="#17192A" stroke-width="2"/><path d="M13 6h7v8" fill="none" stroke="#17192A" stroke-width="2"/></svg><span>Liste atölyesi<small>3. ve 4. bölüm listeleri</small></span></a></li>`;
+     <li><a href="#atolye"><svg viewBox="0 0 28 24" aria-hidden="true"><rect x="2" y="2" width="11" height="8" fill="#FFE27A" stroke="#17192A" stroke-width="2"/><rect x="15" y="14" width="11" height="8" fill="#F2B13C" stroke="#17192A" stroke-width="2"/><path d="M13 6h7v8" fill="none" stroke="#17192A" stroke-width="2"/></svg><span>Liste atölyesi<small>listeleri sahneyle kur</small></span></a></li>`;
 }
 function openStart(open){
   startMenu.hidden = !open; startBtn.setAttribute('aria-expanded', open);
